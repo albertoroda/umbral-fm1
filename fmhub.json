@@ -3,6 +3,7 @@
   "author": "Alberto Roda",
   "kinds": ["groove"],
   "devices": ["m-vave-fm-1"],
+  "play": "https://afroda.dev/en/audio/umbral/play/",
   "cheat": "https://afroda.dev/en/audio/umbral/manual#cheats",
   "image": "docs/card.png",
   "color": "#FF5C3C",
