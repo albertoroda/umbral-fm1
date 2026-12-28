@@ -1,17 +1,49 @@
 # UMBRAL
 
-A melodic techno groovebox for the M-VAVE FM-1, played live. Free and open source.
+**A melodic techno groovebox for the M-VAVE FM-1, made to be played live.** Free and open source.
 
 ![UMBRAL's first screen](docs/card.png)
 
-Drums, bass, synth and pads play themselves, in key and in time. You steer them:
+**[▶ Play it in your browser](https://afroda.dev/en/audio/umbral/play/)** ·
+[Install it](https://thefirmwarehub.com/firmware/umbralmelodictechnogroov/) ·
+[Read the manual](https://afroda.dev/en/audio/umbral/manual)
 
-- **Two knobs for the whole mix**, TENSION and SPACE.
-- **A break under your thumb.** Hold REC and it climbs; let go and it counts its bars, then drops. Six kinds of drop.
-- **Four styles**: UMBRAL, NOVA, BERLIN and DUSK, each with its own sounds and its own way of writing.
-- **Chords on the left keys, a lead on the right ones** that never leaves the scale. Record both as you play them.
-- **SEQ writes a new part** for the track that is open; EDIT opens it step by step, and the drums as a drum machine.
-- Several sounds a track, envelopes, LFOs, four effect slots, a reverb send for each drum, eight mutes, scenes.
+Press PLAY and let the music unfold.
+
+UMBRAL turns your FM-1 into a self-playing melodic techno instrument. Drums, bass, synth and pads come together in
+evolving arrangements, always in key and in time. You don't need to be a keyboard player or know music theory. You just
+need to feel the music.
+
+Two knobs put the whole sound at your fingertips:
+
+- **TENSION** opens the filters, pushes the energy and builds intensity.
+- **SPACE** shapes the atmosphere, adds depth and takes the sound somewhere else.
+
+Bring in new patterns, play chords and melodies, hold REC to build a break, and let go for the drop.
+
+## The sound of UMBRAL
+
+Four sonic worlds, each with its own sounds, its own patterns and its own character:
+
+- **UMBRAL**: hypnotic sequences, analogue-style bass and expressive leads.
+- **NOVA**: expansive supersaws, soaring melodies and big drops.
+- **BERLIN**: deep percussion, atmospheric plucks and spacious chords.
+- **DUSK**: dark textures, warm basslines and introspective atmospheres.
+
+## Made to be played
+
+- Four tracks that play themselves: drums, bass, synth and pads.
+- Five scenes, from the intro to the peak.
+- Breaks and builds with six kinds of drop, always on the bar.
+- Chords under your left hand and a lead under your right, locked to the scale.
+- Live recording of your chord progressions and melodies.
+- New patterns every time you press SEQ.
+- Eleven performance effects.
+- A step sequencer and a drum machine, for when you want to go deeper.
+
+Four sonic worlds. One instrument. All live.
+
+**Find your threshold. Enter UMBRAL.**
 
 ## Manual
 
@@ -23,9 +55,10 @@ Drums, bass, synth and pads play themselves, in key and in time. You steer them:
 **Back up first.** Every FM-1 firmware keeps its saves in the same flash memory, each in its own way. UMBRAL cannot read
 what another firmware saved, and its own saves are written over part of that memory. The same goes the other way round.
 
-Take `umbral-X.Y.fwsc` from the [releases](https://github.com/albertoroda/umbral-fm1/releases) and install it with an
-FM-1 installer. The package carries felucca-bsp's update loader, so any other firmware, or M-VAVE's own, installs over
-UMBRAL in the same way.
+The easiest way is from [The Firmware Hub](https://thefirmwarehub.com/firmware/umbralmelodictechnogroov/), in the
+browser. You can also take `umbral-X.Y.fwsc` from the [releases](https://github.com/albertoroda/umbral-fm1/releases) and
+use any FM-1 installer. The package carries felucca-bsp's update loader, so any other firmware, or M-VAVE's own,
+installs over UMBRAL in the same way.
 
 If the FM-1 does not start, hold OCT- while you switch it on: it waits for an update over USB.
 
@@ -33,8 +66,7 @@ UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.35 is `FM-
 
 ## Sounds
 
-Everything is synthesised by the code in this repository. There are no samples of anyone's instruments or records. The
-hi-hats are the one thing kept as tables: `app/tools/bake_hats.c` renders them from UMBRAL's own hat model.
+No samples: everything is synthesised by the code in this repository. The hi-hats are the one thing kept as tables: `app/tools/bake_hats.c` renders them from UMBRAL's own hat model.
 
 ## Build
 
