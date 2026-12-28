@@ -6,5 +6,6 @@
   "cheat": "https://afroda.dev/en/audio/umbral/manual#cheats",
   "image": "docs/card.png",
   "color": "#FF5C3C",
-  "sounds": "own: everything is synthesised; the hi-hat tables are rendered by the code in this repository"
+  "sounds": "own: everything is synthesised; the hi-hat tables are rendered by the code in this repository",
+  "verify": "hub-b0cb891f"
 }
