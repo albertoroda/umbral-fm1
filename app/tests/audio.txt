@@ -1,0 +1,77 @@
+# what it sounds like at full MASTER, layer by layer, and a break
+master 4096
+wait 600
+wav out_full.wav
+tap PLAY
+wait 31500
+wavstop
+wav out_break.wav
+press REC
+wait 7900
+release REC
+wait 20000
+wavstop
+press SEL
+wait 40
+key 7 down
+wait 30
+key 7 up
+wait 30
+key 11 down
+wait 30
+key 11 up
+wait 30
+key 12 down
+wait 30
+key 12 up
+wait 30
+release SEL
+wait 2100
+wav out_bass.wav
+wait 8000
+wavstop
+press SEL
+wait 40
+key 7 down
+wait 30
+key 7 up
+wait 30
+key 9 down
+wait 30
+key 9 up
+wait 30
+release SEL
+wait 2100
+wav out_drums.wav
+wait 8000
+wavstop
+press SEL
+wait 40
+key 7 down
+wait 30
+key 7 up
+wait 30
+key 11 down
+wait 30
+key 11 up
+wait 30
+release SEL
+wait 2100
+wav out_mel.wav
+wait 16000
+wavstop
+press SEL
+wait 40
+key 11 down
+wait 30
+key 11 up
+wait 30
+key 12 down
+wait 30
+key 12 up
+wait 30
+release SEL
+wait 2100
+wav out_pads.wav
+wait 16000
+wavstop

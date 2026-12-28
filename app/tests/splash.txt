@@ -1,0 +1,14 @@
+# the first screen: drawn, the name in its place, and out of the way of a hand
+expect splash_lit.0.240 >9000
+expect splash_lit.140.165 >1200
+splashshot splash.png
+wait 500
+tap PLAY
+wait 300
+expect play 1
+shot played.png
+tap PLAY
+reboot
+expect splash_lit.140.165 >1200
+wait 2600
+shot after.png

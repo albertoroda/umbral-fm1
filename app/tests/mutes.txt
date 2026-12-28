@@ -1,0 +1,60 @@
+# SEL held, white 5-8: each touch is heard at once, SEL still down; as many times as it is touched
+wait 600
+master 4096
+tap PLAY
+wait 6000
+press SEL
+wait 1000
+key 7 down
+wait 90
+key 7 up
+expect mute0 1
+wait 300
+key 9 down
+wait 90
+key 9 up
+expect mute1 1
+key 11 down
+wait 90
+key 11 up
+expect mute2 1
+key 12 down
+wait 90
+key 12 up
+expect mute3 1
+shot m_all.png
+wait 6000
+peakreset
+wait 2500
+expect peak_db_max -60
+key 9 down
+wait 90
+key 9 up
+expect mute1 0
+wait 2500
+expect peak_db_min -20
+key 9 down
+wait 90
+key 9 up
+expect mute1 1
+wait 3000
+peakreset
+wait 2500
+expect peak_db_max -60
+key 7 down
+wait 90
+key 7 up
+expect mute0 0
+shot m_drums.png
+wait 1500
+expect peak_db_min -12
+release SEL
+wait 2500
+# letting go changes nothing
+expect mute0 0
+expect mute1 1
+expect mute2 1
+expect mute3 1
+expect page 0
+shot m_after.png
+expect cuts 0

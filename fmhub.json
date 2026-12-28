@@ -1,0 +1,10 @@
+{
+  "what": "A melodic techno groovebox you play live. Drums, bass, synth and pads play themselves in key, in four styles. Two knobs steer tension and space, a held break ends in a drop, and chords and lead can be recorded as you play. Every part has its own sounds, step editor and mute.",
+  "author": "Alberto Roda",
+  "kinds": ["groove"],
+  "devices": ["m-vave-fm-1"],
+  "cheat": "https://afroda.dev/en/audio/umbral/manual#cheats",
+  "image": "docs/card.png",
+  "color": "#FF5C3C",
+  "sounds": "own: everything is synthesised; the hi-hat tables are rendered by the code in this repository"
+}

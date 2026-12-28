@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "umbral",
+  "name": "UMBRAL",
+  "author": "Alberto Roda",
+  "license": "MPL-2.0",
+  "tagline": "a melodic techno groovebox you play live",
+  "description": "A groovebox for melodic techno, played live. Drums, bass, synth and pads play themselves in key and in time, in four styles: UMBRAL, NOVA, BERLIN and DUSK. Two knobs steer tension and space, a held break ends in a drop, chords lie under the left hand and a lead that stays in the scale under the right. Every part can be edited step by step, and chords and lead recorded as they are played.",
+  "tags": ["groovebox", "synth", "sequencer"],
+  "install": "https://afroda.dev/en/audio/umbral",
+  "site": "https://afroda.dev/en/audio/umbral",
+  "source": "https://github.com/albertoroda/umbral-fm1",
+  "screenshot": "docs/card.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader"]
+  },
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments)."
+}

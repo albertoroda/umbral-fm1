@@ -1,0 +1,228 @@
+# the break: on the beat, open for as long as it is held; let go, whole bars counted down to the drop, and what is chosen
+# meanwhile comes in with it
+wait 600
+expect build 1
+press REC
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+release REC
+wait 60
+expect build 4
+tap PLAY
+wait 2200
+press REC
+wait 30
+expect counting 1
+wait 520
+expect brk 1
+# held, it climbs, and never drops by itself
+wait 12000
+expect brk 1
+expect progress >70
+expect progress <86
+expect drops 0
+shot held.png
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >59
+expect to_drop <78
+expect counting 1
+# hands free: mutes wait, on the screen they are there
+press SEL
+wait 40
+key 11 down
+wait 40
+key 11 up
+wait 40
+expect mute2 1
+expect heard2 1
+wait 200
+shot sel.png
+release SEL
+wait 40
+press SEL
+wait 40
+key 9 down
+wait 40
+key 9 up
+wait 40
+release SEL
+wait 40
+expect mute1 1
+expect heard1 1
+press SEL
+wait 40
+key 9 down
+wait 40
+key 9 up
+wait 40
+release SEL
+wait 40
+expect mute1 0
+# another pattern, and a scene
+tap SEQ
+wait 60
+expect waiting 1
+shot count.png
+# a page opened: the count goes on above it
+tap FX
+wait 60
+expect counting 0
+expect brk 2
+wait 1500
+shot page.png
+tap HOME
+wait 60
+expect counting 1
+expect waiting 1
+expect drops 0
+expect heard2 1
+wait 7400
+expect drops 1
+expect brk 0
+expect waiting 0
+expect heard2 0
+expect counting 0
+press SEL
+wait 40
+key 11 down
+wait 40
+key 11 up
+wait 40
+release SEL
+wait 40
+expect heard2 1
+# a tap is enough: the break and its climb by themselves
+wait 1000
+press REC
+wait 20
+release REC
+wait 700
+expect brk 2
+wait 10000
+expect drops 2
+expect brk 0
+# the scene chosen waits as well; held again, there is no drop yet and all lands at once
+press REC
+wait 700
+release REC
+wait 300
+press SEL
+wait 40
+key 7 down
+wait 40
+key 7 up
+wait 40
+release SEL
+wait 40
+expect mute0 1
+expect heard0 1
+key 8 down
+wait 40
+key 8 up
+wait 2500
+press REC
+wait 300
+expect brk 1
+expect heard0 0
+wait 2300
+expect mute0 0
+expect heard0 1
+release REC
+wait 10200
+expect drops 3
+# the knobs, held and after; the drop puts them back; the page's own are not touched
+press REC
+wait 700
+turn K1 -10
+turn K2 12
+turn K3 10
+turn K4 8
+wait 60
+expect bfx0 <45
+expect bfx1 >28
+expect bfx2 >23
+expect bfx3 >18
+expect vol0 75
+expect vol3 75
+wait 1500
+shot knobs.png
+release REC
+wait 1000
+turn K2 5
+wait 60
+expect vol1 75
+expect bfx1 >40
+wait 9500
+expect drops 4
+expect bfx0 50
+expect bfx1 0
+expect bfx2 0
+expect bfx3 0
+turn K1 -4
+wait 60
+expect vol0 <75
+expect bfx0 50
+# the climb's length: 1 to 8 bars, saved; stopped half way, all is at rest
+press REC
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+release REC
+wait 60
+expect build 8
+press REC
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+release REC
+wait 60
+expect build 8
+wait 700
+expect to_drop >120
+turn K2 9
+wait 60
+expect bfx1 >20
+tap PLAY
+wait 400
+expect brk 0
+expect bfx1 0
+expect counting 0
+press GLO
+wait 40
+release GLO
+wait 40
+tap SAVE
+wait 300
+reboot
+wait 600
+expect build 8
+expect cuts 0
+# REC, stopped, breaks nothing when it starts
+press REC
+wait 60
+release REC
+wait 60
+tap PLAY
+wait 2200
+expect brk 0
+expect drops 4

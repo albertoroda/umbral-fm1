@@ -1,0 +1,71 @@
+# NOVA's lead: eight bars to edit, and what SEQ writes
+wait 2400
+tap GLO
+wait 100
+turn SELECT 1
+wait 300
+expect bank 1
+tap HOME
+wait 100
+press SEL
+wait 40
+key 4 down
+wait 60
+key 4 up
+wait 40
+release SEL
+wait 100
+tap EDIT
+wait 100
+expect part 2
+shot pedal.png
+tap EDIT
+wait 1300
+expect part 4
+expect tune_bar 0
+expect sel 0
+expect deg 0
+shot bar1.png
+tap OCT+
+wait 1300
+expect tune_bar 1
+shot bar2.png
+key 9 down
+wait 60
+key 9 up
+wait 100
+expect sel 5
+expect on 1
+expect deg 9
+turn K1 3
+wait 100
+expect deg 12
+tap OCT-
+tap OCT-
+wait 100
+expect tune_bar 7
+tap SEQ
+wait 200
+expect waiting 0
+shot new.png
+tap PLAY
+wait 9000
+expect cuts 0
+tap PLAY
+wait 200
+# back: SEQ held and OCT-
+press SEQ
+wait 700
+tap OCT-
+wait 100
+release SEQ
+wait 200
+tap OCT+
+tap OCT+
+wait 100
+expect tune_bar 1
+key 9 down
+wait 500
+key 9 up
+wait 100
+expect deg 12

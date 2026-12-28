@@ -1,0 +1,333 @@
+# the lead, recorded: SEL and REC, and the right white keys in time; a bar's first note clears it; it comes round every eight
+wait 2400
+tap PLAY
+wait 1900
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+expect rec 1
+expect h_n 0
+# alone, over the chords there are: they stay
+key 12 down
+wait 200
+key 12 up
+wait 150
+key 16 down
+wait 200
+key 16 up
+wait 150
+key 19 down
+wait 200
+key 19 up
+wait 150
+expect rec 2
+expect h_n 3
+expect h_d0 0
+expect h_d1 2
+expect h_d2 4
+expect prog0 0
+expect prog2 5
+expect held_chord -1
+shot lead1.png
+tap REC
+wait 100
+expect rec 0
+expect h_n 3
+# taken back: UMBRAL has its four bars again
+press SEQ
+wait 60
+tap OCT-
+wait 60
+release SEQ
+wait 2200
+expect h_n 0
+# the chords first; while they are put in, the lead only sounds
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 0 down
+wait 80
+key 0 up
+wait 150
+key 6 down
+wait 80
+key 6 up
+wait 150
+key 14 down
+wait 200
+key 14 up
+wait 150
+expect h_n 0
+expect rec 1
+expect rec_n 2
+key 9 down
+wait 80
+key 9 up
+wait 150
+key 7 down
+wait 80
+key 7 up
+wait 150
+wait 2000
+expect rec 2
+expect prog0 0
+expect prog1 3
+expect prog2 5
+expect prog3 4
+key 14 down
+wait 200
+key 14 up
+wait 150
+key 18 down
+wait 200
+key 18 up
+wait 150
+expect h_n 2
+expect h_d0 1
+expect h_d1 3
+tap REC
+wait 100
+expect rec 0
+expect play 1
+expect h_n 2
+press SEQ
+wait 60
+tap OCT-
+wait 60
+release SEQ
+wait 2200
+expect h_n 0
+expect prog1 3
+press SEQ
+wait 60
+tap OCT-
+wait 60
+release SEQ
+wait 2200
+expect prog1 0
+expect prog2 5
+# silent, it stays so but for what is played
+tap ARP
+wait 100
+expect autolead 0
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 19 down
+wait 200
+key 19 up
+wait 150
+tap REC
+wait 100
+expect autolead 1
+expect h_n 1
+expect cells 1
+# saved, and it comes back
+tap PLAY
+wait 200
+expect play 0
+tap SAVE
+wait 500
+reboot
+wait 2500
+expect h_n 1
+expect h_d0 4
+expect cells 1
+expect autolead 1
+# stopped there is no time to write it in
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 16 down
+wait 200
+key 16 up
+wait 150
+expect h_n 1
+expect rec 1
+tap REC
+wait 100
+expect rec 0
+expect play 0
+expect h_n 1
+# PLAY ends it
+tap PLAY
+wait 1000
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 21 down
+wait 200
+key 21 up
+wait 150
+expect rec 2
+tap PLAY
+wait 200
+expect rec 0
+expect play 0
+# another style ends it too, and is not touched
+tap PLAY
+wait 500
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 18 down
+wait 200
+key 18 up
+wait 150
+tap GLO
+wait 60
+turn SELECT 1
+wait 2500
+expect bank 1
+expect rec 0
+expect h_n 0
+# from the steps, where those keys are steps
+tap HOME
+wait 60
+press SEL
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+release SEL
+wait 60
+tap EDIT
+wait 60
+tap EDIT
+wait 60
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 12 down
+wait 200
+key 12 up
+wait 150
+key 26 down
+wait 200
+key 26 up
+wait 150
+shot lead2.png
+expect h_n 2
+expect h_d0 7
+expect h_d1 15
+tap REC
+wait 100
+# and the break is the break
+tap HOME
+wait 60
+wait 1500
+press REC
+wait 900
+expect brk 1
+expect rec 0
+release REC
+wait 9000
+expect brk 0
+expect h_n 2
+tap GLO
+wait 60
+turn SELECT 1
+wait 2500
+expect bank 2
+expect h_n 0
+tap HOME
+wait 60
+press SEL
+wait 80
+press REC
+wait 60
+release REC
+wait 40
+release SEL
+wait 100
+key 23 down
+wait 200
+key 23 up
+wait 150
+key 12 down
+wait 200
+key 12 up
+wait 150
+tap REC
+wait 100
+expect h_n 2
+expect h_d0 6
+expect h_d1 0
+tap PLAY
+wait 200
+tap SAVE
+wait 300
+reboot
+wait 2500
+expect bank 2
+expect h_n 2
+tap GLO
+wait 60
+turn SELECT -1
+wait 1000
+expect bank 1
+expect h_n 2
+expect h_d1 15
+# a new one: the four bars again, and that is what is saved
+turn SELECT -1
+wait 1000
+expect bank 0
+expect h_n 2
+tap PLAY
+wait 300
+tap HOME
+wait 60
+press SEL
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+release SEL
+wait 60
+tap SEQ
+wait 2500
+expect h_n 0
+tap PLAY
+wait 200
+tap SAVE
+wait 300
+reboot
+wait 2500
+expect h_n 0

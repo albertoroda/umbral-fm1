@@ -1,0 +1,345 @@
+# GLO held: the resets, and OCT- to take the last one back
+wait 600
+# nothing to take back yet
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect leadkey0 67
+expect vol1 75
+# a track's sound: only that track, and back
+turn K2 -10
+turn K3 -6
+wait 60
+expect vol1 50
+expect vol2 60
+press GLO
+wait 40
+key 2 down
+wait 40
+key 2 up
+wait 40
+release GLO
+wait 60
+expect vol1 75
+expect vol2 60
+expect page 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect vol1 50
+expect vol2 60
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect vol1 50
+press GLO
+wait 40
+key 2 down
+wait 40
+key 2 up
+wait 40
+release GLO
+wait 60
+expect vol1 75
+press GLO
+wait 40
+key 4 down
+wait 40
+key 4 up
+wait 40
+release GLO
+wait 60
+expect vol2 75
+# what a track plays: the chords; the rest of the song stays
+expect prog2 5
+tap SEL
+wait 60
+tap SEL
+wait 60
+tap SEL
+wait 60
+tap SEL
+wait 60
+expect layer 3
+tap EDIT
+wait 60
+key 6 down
+wait 40
+key 6 up
+wait 40
+key 7 down
+wait 40
+key 7 up
+wait 40
+expect prog0 3
+expect prog1 4
+press GLO
+wait 40
+key 12 down
+wait 40
+key 12 up
+wait 40
+release GLO
+wait 60
+expect prog0 0
+expect prog1 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect prog0 3
+expect prog1 4
+# an effect slot
+tap FX
+wait 60
+tap EDIT
+wait 60
+expect slot 0
+expect fxtype0 0
+turn K1 1
+wait 60
+expect fxtype0 >0
+press GLO
+wait 40
+key 13 down
+wait 40
+key 13 up
+wait 40
+release GLO
+wait 60
+expect fxtype0 0
+expect fxtype1 1
+expect fxon0 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect fxtype0 >0
+press GLO
+wait 40
+key 13 down
+wait 40
+key 13 up
+wait 40
+release GLO
+wait 60
+expect fxtype0 0
+# a scene, stopped: at once, with every sound its own
+tap HOME
+wait 60
+turn K1 -8
+turn PRESET 6
+turn ALGO 6
+wait 60
+expect vol0 55
+expect tension 65
+expect space 65
+press GLO
+wait 40
+key 8 down
+wait 40
+key 8 up
+wait 40
+release GLO
+wait 60
+expect tension 65
+expect space 50
+expect vol0 75
+expect density 100
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect vol0 55
+expect space 65
+# playing: at the bar
+tap PLAY
+wait 700
+press GLO
+wait 40
+key 10 down
+wait 40
+key 10 up
+wait 40
+release GLO
+wait 60
+expect vol0 55
+expect mute0 0
+wait 2200
+expect vol0 75
+expect mute0 1
+expect tension 35
+expect space 50
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect mute0 0
+expect tension 65
+expect vol0 55
+expect space 65
+# an ordinary scene leaves the sounds alone
+key 8 down
+wait 40
+key 8 up
+wait 40
+wait 2200
+expect tension 65
+expect vol0 55
+expect density 100
+# everything
+tap GLO
+wait 60
+turn K1 3
+turn K2 5
+turn K4 2
+wait 60
+expect key 1
+expect bpm 127
+expect scale 2
+tap HOME
+wait 60
+press GLO
+wait 300
+shot reset.png
+key 26 down
+wait 40
+key 26 up
+wait 40
+shot reset2.png
+release GLO
+wait 2300
+expect play 1
+expect key -2
+expect bpm 122
+expect scale 0
+expect vol0 75
+expect tension 50
+expect prog0 0
+expect prog1 0
+expect mute0 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+wait 2300
+expect play 1
+expect key 1
+expect bpm 127
+expect scale 2
+expect vol0 55
+expect prog0 3
+expect prog1 4
+# the drums' steps
+tap PLAY
+wait 100
+tap HOME
+wait 40
+tap SEL
+wait 60
+press SEL
+wait 40
+key 0 down
+wait 40
+key 0 up
+release SEL
+wait 60
+expect layer 0
+tap EDIT
+wait 60
+key 3 down
+wait 40
+key 3 up
+key 2 down
+wait 40
+key 2 up
+wait 60
+expect dmine 2
+press GLO
+wait 40
+key 7 down
+wait 40
+key 7 up
+wait 40
+release GLO
+wait 60
+expect dmine 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect dmine 2
+tap PLAY
+wait 200
+# keys with nothing on them do nothing
+press GLO
+wait 40
+key 18 down
+wait 40
+key 18 up
+wait 40
+release GLO
+wait 60
+press GLO
+wait 40
+key 22 down
+wait 40
+key 22 up
+wait 40
+release GLO
+wait 60
+press GLO
+wait 40
+key 25 down
+wait 40
+key 25 up
+wait 40
+release GLO
+wait 60
+expect tension 65
+expect mute3 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+# the drums' steps and levels, and SAVE's stay until SAVE
+tap PLAY
+wait 100
+press GLO
+wait 40
+key 26 down
+wait 40
+key 26 up
+wait 40
+release GLO
+wait 60
+wait 60
+expect key -2
+expect cuts 0
+reboot
+wait 600
+expect key -2
+expect vol0 75

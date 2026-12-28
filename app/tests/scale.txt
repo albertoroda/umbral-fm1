@@ -1,0 +1,74 @@
+# SCALE, the fourth knob of GLO: every part, the pads and the keys together (key of G: A's notes less two)
+wait 600
+expect scale 0
+expect leadkey5 75
+tap GLO
+wait 100
+shot s_minor.png
+turn K4 1
+wait 60
+expect scale 1
+expect leadkey5 76
+expect leadkey1 69
+wait 1400
+shot s_dorian.png
+turn K4 1
+wait 60
+expect scale 2
+expect leadkey5 75
+expect leadkey1 68
+wait 1400
+shot s_phrygian.png
+turn K4 1
+wait 60
+expect scale 3
+expect leadkey6 78
+turn K4 3
+wait 1400
+expect scale 3
+shot s_harmonic.png
+# over the third chord the seventh is the minor's; a key held through a change of scale is let go whole
+key 4 down
+wait 40
+key 4 up
+tap PLAY
+wait 600
+expect chord 2
+expect leadkey6 77
+key 14 down
+wait 200
+expect lead >0
+turn K4 -3
+wait 300
+key 14 up
+wait 300
+expect scale 0
+tap PLAY
+wait 200
+key 4 down
+wait 40
+key 4 up
+# the pads' chords by their names
+turn K4 1
+wait 40
+tap SEL
+wait 60
+tap SEL
+wait 60
+tap SEL
+wait 60
+tap SEL
+wait 60
+expect layer 3
+tap EDIT
+wait 1400
+shot s_edit.png
+expect cuts 0
+# saved, and back after a restart
+tap SAVE
+wait 60
+expect store_writes 1
+wait 5000
+reboot
+wait 600
+expect scale 1

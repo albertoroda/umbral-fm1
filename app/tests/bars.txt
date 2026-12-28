@@ -1,0 +1,335 @@
+# every length of the climb, 1 to 8: the bar under way, then so many, on the bar line
+wait 600
+tap PLAY
+wait 1500
+press REC
+wait 120
+expect build 1
+expect drops 0
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >13
+expect to_drop <31
+wait 468
+expect drops 0
+wait 3600
+expect drops 1
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 2
+expect drops 1
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >29
+expect to_drop <47
+wait 2436
+expect drops 1
+wait 3600
+expect drops 2
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 3
+expect drops 2
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >45
+expect to_drop <63
+wait 4404
+expect drops 2
+wait 3600
+expect drops 3
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 4
+expect drops 3
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >61
+expect to_drop <79
+wait 6372
+expect drops 3
+wait 3600
+expect drops 4
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 5
+expect drops 4
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >77
+expect to_drop <95
+wait 8340
+expect drops 4
+wait 3600
+expect drops 5
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 6
+expect drops 5
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >93
+expect to_drop <111
+wait 10308
+expect drops 5
+wait 3600
+expect drops 6
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 7
+expect drops 6
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >109
+expect to_drop <127
+wait 12276
+expect drops 6
+wait 3600
+expect drops 7
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 8
+expect drops 7
+wait 1100
+release REC
+wait 140
+expect drop_on_bar 1
+expect to_drop >125
+expect to_drop <143
+wait 14244
+expect drops 7
+wait 3600
+expect drops 8
+expect brk 0
+wait 700
+press REC
+wait 60
+tap OCT+
+wait 60
+expect build 8
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+expect build 1
+release REC
+wait 60
+expect cuts 0
+# REC tapped again and again, however fast: it always lets go, and drops
+press REC
+wait 30
+release REC
+wait 20
+press REC
+wait 30
+release REC
+wait 20
+press REC
+wait 30
+release REC
+wait 20
+press REC
+wait 30
+release REC
+wait 20
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 9
+press REC
+wait 30
+release REC
+wait 45
+press REC
+wait 30
+release REC
+wait 45
+press REC
+wait 30
+release REC
+wait 45
+press REC
+wait 30
+release REC
+wait 45
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 10
+press REC
+wait 30
+release REC
+wait 70
+press REC
+wait 30
+release REC
+wait 70
+press REC
+wait 30
+release REC
+wait 70
+press REC
+wait 30
+release REC
+wait 70
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 11
+press REC
+wait 30
+release REC
+wait 100
+press REC
+wait 30
+release REC
+wait 100
+press REC
+wait 30
+release REC
+wait 100
+press REC
+wait 30
+release REC
+wait 100
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 12
+press REC
+wait 30
+release REC
+wait 130
+press REC
+wait 30
+release REC
+wait 130
+press REC
+wait 30
+release REC
+wait 130
+press REC
+wait 30
+release REC
+wait 130
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 13
+press REC
+wait 30
+release REC
+wait 200
+press REC
+wait 30
+release REC
+wait 200
+press REC
+wait 30
+release REC
+wait 200
+press REC
+wait 30
+release REC
+wait 200
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 14
+press REC
+wait 30
+release REC
+wait 400
+press REC
+wait 30
+release REC
+wait 400
+press REC
+wait 30
+release REC
+wait 400
+press REC
+wait 30
+release REC
+wait 400
+wait 900
+expect brk 2
+wait 5200
+expect brk 0
+expect drops 15
+press REC
+wait 700
+release REC
+wait 15
+press REC
+wait 1500
+expect brk 1
+release REC
+wait 300
+expect brk 2
+tap PLAY
+wait 300
+expect brk 0
+expect counting 0

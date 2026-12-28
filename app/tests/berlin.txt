@@ -1,0 +1,135 @@
+# the third style: in with SELECT; its own names on every track; its tune is edited as NOVA's; a chord a bar; new parts; saved; reset
+wait 2400
+tap GLO
+wait 100
+turn SELECT 2
+wait 300
+expect bank 2
+expect bpm 126
+expect swing 6
+expect scale 0
+expect key -3
+expect prog2 5
+expect prog3 4
+shot glo.png
+tap HOME
+wait 60
+key 8 down
+wait 60
+key 8 up
+wait 100
+expect scene 3
+tap PLAY
+wait 9000
+expect bank 2
+shot mix.png
+# every sound of every track, playing
+press SEL
+wait 90
+key 0 down
+wait 60
+key 0 up
+release SEL
+wait 60
+expect layer 0
+shot d0.png
+turn SELECT 1
+wait 700
+turn SELECT 1
+wait 700
+shot d2.png
+turn SELECT 1
+wait 700
+turn SELECT 1
+wait 700
+turn SELECT 1
+wait 700
+turn SELECT 1
+wait 700
+expect sound0 6
+turn SELECT 1
+wait 100
+expect sound0 0
+press SEL
+wait 90
+key 4 down
+wait 60
+key 4 up
+release SEL
+wait 60
+expect layer 2
+turn SELECT 1
+wait 1000
+expect sound2 1
+shot s1.png
+turn SELECT 1
+wait 1000
+turn SELECT 1
+wait 1000
+turn SELECT 1
+wait 1000
+turn SELECT 1
+wait 1000
+turn SELECT 1
+wait 1000
+turn SELECT 1
+wait 1000
+turn SELECT 1
+wait 1000
+expect sound2 8
+shot s8.png
+turn SELECT -7
+wait 100
+press SEL
+wait 90
+key 6 down
+wait 60
+key 6 up
+release SEL
+wait 60
+expect layer 3
+turn SELECT 1
+wait 1500
+turn SELECT 1
+wait 1500
+turn SELECT 1
+wait 1500
+turn SELECT 1
+wait 1500
+turn SELECT 1
+wait 1500
+turn SELECT 1
+wait 1500
+expect sound3 6
+shot p6.png
+turn SELECT 1
+wait 100
+expect sound3 0
+tap HOME
+wait 100
+# a break and its drop
+press REC
+wait 4000
+expect brk 1
+release REC
+wait 6000
+expect brk 0
+expect drops 1
+tap PLAY
+wait 400
+tap SAVE
+wait 500
+reboot
+wait 2500
+expect bank 2
+expect sound2 1
+expect key -3
+expect bpm 126
+# back to the first: its own key and tempo
+tap GLO
+wait 100
+turn SELECT 2
+wait 300
+expect bank 0
+expect bpm 122
+expect key -2

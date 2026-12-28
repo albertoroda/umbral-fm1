@@ -1,0 +1,329 @@
+# the drums' steps: black keys choose the drum, white ones its steps
+master 4096
+wait 600
+tap EDIT
+wait 60
+expect part 32
+expect layer 0
+expect inst 0
+expect dbits 4369
+expect dmine 0
+wait 1400
+shot d_open.png
+key 4 down
+wait 60
+key 4 up
+wait 60
+expect dbits 4373
+expect dmine 1
+expect sel 2
+key 4 down
+wait 60
+key 4 up
+wait 60
+expect dbits 4369
+# held, a step stays; held and turned, too
+key 0 down
+wait 600
+key 0 up
+wait 60
+expect dbits 4369
+key 0 down
+wait 60
+turn K1 -5
+wait 60
+key 0 up
+wait 60
+expect dbits 4369
+expect dv0 80
+expect dv4 100
+# two at once: both, and both out
+key 2 down
+wait 20
+key 6 down
+wait 60
+key 2 up
+wait 20
+key 6 up
+wait 60
+expect dbits 4379
+key 2 down
+wait 20
+key 6 down
+wait 60
+key 2 up
+wait 20
+key 6 up
+wait 60
+expect dbits 4369
+# two held, one knob
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 6 down
+wait 60
+key 6 up
+wait 60
+key 2 down
+wait 400
+key 6 down
+wait 400
+turn K1 -10
+wait 60
+key 2 up
+key 6 up
+wait 60
+expect dv1 60
+expect dv3 60
+expect dv0 80
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 6 down
+wait 60
+key 6 up
+wait 60
+expect dbits 4369
+# the others; those the density keeps out come in as they are written
+key 1 down
+wait 60
+key 1 up
+wait 60
+expect inst 0
+expect dbits 4369
+key 3 down
+wait 60
+key 3 up
+wait 60
+expect inst 1
+expect dbits 0
+key 5 down
+wait 60
+key 5 up
+wait 60
+expect inst 2
+expect dbits 4112
+key 8 down
+wait 60
+key 8 up
+wait 60
+expect inst 3
+expect dbits 43690
+key 10 down
+wait 60
+key 10 up
+wait 60
+expect inst 4
+expect dbits 17476
+key 13 down
+wait 60
+key 13 up
+wait 60
+expect inst 5
+expect dbits 2056
+key 15 down
+wait 60
+key 15 up
+wait 60
+expect inst 6
+expect dbits 21845
+key 17 down
+wait 60
+key 17 up
+wait 60
+expect inst 7
+expect dbits 0
+expect dmine 1
+expect fxon0 0
+expect fxon2 0
+expect held_chord -1
+shot d_crash.png
+key 15 down
+wait 60
+key 15 up
+wait 60
+shot d_ride.png
+key 2 down
+wait 60
+key 2 up
+wait 60
+expect dbits 21847
+expect dmine 65
+expect knob2 50
+# its level and its length
+turn K2 -5
+wait 40
+expect dlv 80
+turn K3 4
+wait 40
+expect env2 60
+key 20 down
+wait 60
+key 20 up
+wait 60
+expect inst 6
+# playing
+tap PLAY
+wait 2500
+shot d_play.png
+key 3 down
+wait 60
+key 3 up
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 60
+key 19 down
+wait 60
+key 19 up
+wait 60
+expect dbits 2176
+expect dmine 67
+# something new for this one alone, and back
+tap SEQ
+wait 60
+expect waiting 1
+shot d_new.png
+wait 2200
+expect waiting 0
+expect dmine 67
+key 1 down
+wait 60
+key 1 up
+wait 60
+expect dbits 4369
+key 3 down
+wait 60
+key 3 up
+wait 60
+press SEQ
+wait 100
+tap OCT-
+wait 60
+release SEQ
+wait 2200
+expect dbits 2176
+# from the intro, what is written wakes up
+tap HOME
+wait 40
+key 1 down
+wait 60
+key 1 up
+wait 60
+wait 2200
+expect density 15
+tap SEL
+wait 1200
+tap EDIT
+wait 60
+expect part 32
+key 5 down
+wait 60
+key 5 up
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+expect density 20
+wait 1300
+shot d_intro.png
+# a slot held as the page opens lets go as it should
+tap HOME
+wait 40
+key 17 down
+wait 500
+expect fxon2 1
+tap SEL
+tap EDIT
+wait 60
+key 17 up
+wait 60
+expect fxon2 0
+key 17 down
+wait 40
+tap HOME
+wait 400
+key 17 up
+wait 60
+expect fxon2 0
+expect inst 7
+# SEL: the layers from here, and back
+tap SEL
+tap EDIT
+wait 60
+press SEL
+wait 40
+key 2 down
+wait 60
+key 2 up
+wait 60
+release SEL
+wait 60
+expect part 1
+expect layer 1
+press SEL
+wait 40
+key 0 down
+wait 60
+key 0 up
+wait 60
+release SEL
+wait 60
+expect part 32
+press SEL
+wait 40
+key 7 down
+wait 60
+key 7 up
+wait 60
+release SEL
+wait 60
+expect mute0 1
+press SEL
+wait 40
+key 7 down
+wait 60
+key 7 up
+wait 60
+release SEL
+wait 60
+expect mute0 0
+# saved, and there after a power cycle
+tap PLAY
+wait 100
+tap SAVE
+wait 200
+shot d_saved.png
+reboot
+wait 600
+tap HOME
+wait 40
+tap EDIT
+wait 60
+expect dmine 71
+key 3 down
+wait 60
+key 3 up
+wait 60
+expect dbits 2176
+key 5 down
+wait 60
+key 5 up
+wait 60
+expect dbits 4116
+key 15 down
+wait 60
+key 15 up
+wait 60
+expect dlv 80
+expect dbits 21847
+key 1 down
+wait 60
+key 1 up
+wait 60
+expect dv0 80
+expect cuts 0

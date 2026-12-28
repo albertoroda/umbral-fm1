@@ -1,0 +1,85 @@
+# each drum's reverb: EDIT on DRUMS, the fourth knob; each bank its own; saved
+wait 2400
+master 4096
+tap EDIT
+wait 60
+expect inst 0
+expect verb 0
+turn K4 -3
+wait 60
+expect verb 0
+key 5 down
+wait 60
+key 5 up
+wait 60
+expect inst 2
+expect verb 50
+turn K4 10
+wait 60
+expect verb 70
+shot v_clap.png
+# the hats and the ride are one
+key 8 down
+wait 60
+key 8 up
+wait 60
+expect inst 3
+turn K4 -9
+turn K4 -9
+turn K4 -9
+wait 60
+expect verb 0
+key 10 down
+wait 60
+key 10 up
+wait 60
+expect inst 4
+expect verb 0
+# the other bank has its own
+tap GLO
+wait 60
+turn SELECT 1
+wait 200
+expect bank 1
+expect verb 50
+tap SAVE
+wait 500
+reboot
+wait 2500
+expect bank 1
+tap EDIT
+wait 60
+key 5 down
+wait 60
+key 5 up
+wait 60
+expect verb 50
+turn K4 -5
+wait 60
+expect verb 40
+tap GLO
+wait 60
+turn SELECT -1
+wait 200
+expect bank 0
+expect verb 70
+# the track's reset puts it back, and OCT- takes that back
+tap EDIT
+wait 60
+key 5 down
+wait 60
+key 5 up
+wait 60
+expect verb 70
+press GLO
+wait 700
+key 0 down
+wait 80
+key 0 up
+wait 100
+expect verb 50
+tap OCT-
+wait 100
+expect verb 70
+release GLO
+wait 100

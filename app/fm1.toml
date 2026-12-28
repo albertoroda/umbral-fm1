@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MPL-2.0
+# UMBRAL's build settings (base/tools/build.py)
+name = "UMBRAL"
+title = "UMBRAL"
+id_prefix = "FM-1_54"          # package identity (each firmware its own)
+usb_manufacturer = "umbral"
+usb_product = "UMBRAL FM-1"
+o2 = ["engine.c"]              # the instrument, compiled at -O2
+words = "words.tsv"
+cpu2 = true                    # the synths play on the second core
+ble = false
+companion = false
+tagline = "a melodic techno groovebox you play live"
+repo = "https://github.com/albertoroda/umbral-fm1"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments)."
+author = "Alberto Roda"
+description = "A groovebox for melodic techno, played live. Drums, bass, synth and pads play themselves in key and in time, in four styles: UMBRAL, NOVA, BERLIN and DUSK. Two knobs steer tension and space, a held break ends in a drop, chords lie under the left hand and a lead that stays in the scale under the right. Every part can be edited step by step, and chords and lead recorded as they are played."
+tags = ["groovebox", "synth", "sequencer"]
+install = "https://afroda.dev/en/audio/umbral"
+site = "https://afroda.dev/en/audio/umbral"
+screenshot = "docs/card.png"
+input_hz = 5000                # the key and LED scan: 7.5 % of the first core at the usual 10000
+audio_ahead = true             # a block ahead: a peak at a chord does not break the sound (5.8 ms more latency)
+font_trim = true               # each glyph stored as its lit box only: the same pixels, half the flash

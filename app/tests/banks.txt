@@ -1,0 +1,112 @@
+# the styles: SELECT on GLO; in at the bar, or with the drop; each with its song, its sounds, its tempo; saved; reset within itself
+wait 2400
+expect bank 0
+expect bpm 122
+expect scale 0
+tap GLO
+wait 200
+shot glo.png
+turn SELECT 1
+wait 1300
+expect bank 1
+expect bpm 125
+expect scale 3
+expect swing 0
+expect page 2
+shot glo_nova.png
+# stopped it is at once; playing, at the bar
+tap PLAY
+wait 700
+turn SELECT -1
+wait 100
+expect bank_next 0
+expect bank 1
+shot soon.png
+wait 1900
+expect bank 0
+expect bpm 122
+# a tempo of the player's stays
+turn K2 4
+wait 100
+expect bpm 126
+turn SELECT 1
+wait 2100
+expect bank 1
+expect bpm 126
+# each has its presets, and remembers them
+tap HOME
+wait 100
+press SEL
+wait 40
+key 4 down
+wait 60
+key 4 up
+wait 40
+release SEL
+wait 100
+expect layer 2
+turn SELECT 1
+wait 200
+expect sound2 1
+shot other.png
+turn SELECT -1
+wait 200
+expect sound2 0
+shot saw.png
+turn SELECT 1
+turn SELECT 1
+wait 1300
+expect sound2 2
+tap GLO
+wait 100
+turn SELECT -1
+wait 2200
+expect bank 0
+expect sound2 0
+turn SELECT 1
+wait 2200
+expect bank 1
+expect sound2 2
+# during the climb it waits for the drop
+turn SELECT -1
+wait 2200
+expect bank 0
+press REC
+wait 2500
+release REC
+wait 200
+expect brk 2
+turn SELECT 1
+wait 300
+expect bank 0
+wait 4200
+expect brk 0
+expect drops 1
+expect bank 1
+tap PLAY
+wait 300
+# saved with everything
+tap SAVE
+wait 500
+reboot
+wait 2500
+expect bank 1
+expect sound2 2
+expect bpm 126
+expect scale 3
+# all back to how it came: how NOVA came
+press GLO
+wait 40
+key 26 down
+wait 60
+key 26 up
+wait 40
+release GLO
+wait 200
+expect bank 1
+expect sound2 0
+expect bpm 125
+expect scale 3
+expect prog1 5
+expect prog3 4
+expect cuts 0

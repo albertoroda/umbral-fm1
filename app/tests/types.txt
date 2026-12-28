@@ -1,0 +1,442 @@
+# the kinds of drop: chosen with REC held and SELECT; whichever it is, a whole bar and then the bar line
+wait 600
+press REC
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+expect build 1
+release REC
+wait 40
+expect drop_type 0
+expect drop_type 0
+tap PLAY
+wait 1200
+press REC
+wait 2300
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 0
+wait 4200
+expect drops 1
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 2720
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 1
+wait 4200
+expect drops 2
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 3650
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 2
+wait 4200
+expect drops 3
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+press REC
+wait 40
+turn SELECT 1
+wait 40
+release REC
+wait 40
+expect drop_type 1
+tap PLAY
+wait 1200
+press REC
+wait 2300
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 3
+wait 4200
+expect drops 4
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 2720
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 4
+wait 4200
+expect drops 5
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 3650
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 5
+wait 4200
+expect drops 6
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+press REC
+wait 40
+turn SELECT 1
+wait 40
+release REC
+wait 40
+expect drop_type 2
+tap PLAY
+wait 1200
+press REC
+wait 2300
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 6
+wait 4200
+expect drops 7
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 2720
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 7
+wait 4200
+expect drops 8
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 3650
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 8
+wait 4200
+expect drops 9
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+press REC
+wait 40
+turn SELECT 1
+wait 40
+release REC
+wait 40
+expect drop_type 3
+tap PLAY
+wait 1200
+press REC
+wait 2300
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 9
+wait 4200
+expect drops 10
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 2720
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 10
+wait 4200
+expect drops 11
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 3650
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 11
+wait 4200
+expect drops 12
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+press REC
+wait 40
+turn SELECT 1
+wait 40
+release REC
+wait 40
+expect drop_type 4
+tap PLAY
+wait 1200
+press REC
+wait 2300
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 12
+wait 4200
+expect drops 13
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 2720
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 13
+wait 4200
+expect drops 14
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 3650
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 14
+wait 4200
+expect drops 15
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+press REC
+wait 40
+turn SELECT 1
+wait 40
+release REC
+wait 40
+expect drop_type 5
+tap PLAY
+wait 1200
+press REC
+wait 2300
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 15
+wait 4200
+expect drops 16
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 2720
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 16
+wait 4200
+expect drops 17
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+tap PLAY
+wait 1200
+press REC
+wait 3650
+release REC
+wait 130
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+expect drops 17
+wait 4200
+expect drops 18
+expect brk 0
+wait 1500
+tap PLAY
+wait 300
+# the sound of the track open is not touched by it, and without REC it is the sound that changes
+press REC
+wait 40
+turn SELECT -1
+wait 40
+release REC
+wait 40
+expect drop_type 4
+turn SELECT 1
+wait 40
+expect drop_type 4
+# chosen in the middle of the break; what is turned once it is let go is for the next one
+tap PLAY
+wait 1200
+press REC
+wait 1500
+turn SELECT 1
+wait 600
+expect drop_type 5
+expect brk 1
+release REC
+wait 5000
+expect drops 19
+expect brk 0
+# the late kick, broken again before it comes; and stopped before it comes
+press REC
+wait 1500
+release REC
+wait 4600
+expect drops 20
+press REC
+wait 700
+expect brk 1
+release REC
+wait 4600
+expect drops 21
+wait 100
+tap PLAY
+wait 400
+expect brk 0
+expect play 0
+tap PLAY
+wait 600
+expect play 1
+# the tape drop while a slot holds the tape
+tap FX
+wait 40
+tap EDIT
+wait 40
+press REC
+wait 40
+turn SELECT -1
+wait 40
+turn SELECT -1
+wait 40
+release REC
+wait 40
+expect drop_type 3
+wait 4500
+expect drops 22
+turn SELECT 1
+wait 40
+turn SELECT 1
+wait 40
+turn SELECT 1
+wait 40
+turn SELECT 1
+wait 40
+press REC
+wait 1800
+key 13 down
+wait 100
+release REC
+wait 2500
+key 13 up
+wait 2500
+expect drops 23
+expect brk 0
+tap HOME
+tap PLAY
+wait 400
+# reset all, its undo, and SAVE
+press GLO
+wait 40
+key 26 down
+wait 40
+key 26 up
+wait 40
+release GLO
+wait 60
+expect drop_type 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 60
+expect drop_type 3
+tap SAVE
+wait 300
+reboot
+wait 600
+expect drop_type 3
+expect cuts 0

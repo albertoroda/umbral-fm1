@@ -1,0 +1,256 @@
+# HOME: the mix's second layer, KICK TOPS SEQ LEAD, by clicks; GLO held: the resets
+wait 2400
+expect mixlayer 1
+shot l1.png
+tap HOME
+wait 60
+expect mixlayer 2
+expect page 0
+leds
+wait 1300
+shot l2.png
+leds
+wait 400
+leds
+# its knobs are its levels; the tracks stay
+turn K1 -4
+turn K2 -8
+turn K3 2
+turn K4 -30
+wait 60
+expect pvol0 65
+expect pvol1 55
+expect pvol2 80
+expect pvol3 0
+expect vol0 75
+expect vol1 75
+expect vol2 75
+expect vol3 75
+shot l2v.png
+tap HOME
+wait 60
+expect mixlayer 1
+turn K1 -2
+wait 60
+expect vol0 70
+expect pvol0 65
+# SEL held takes out what is on the screen; from another page, the tracks
+tap HOME
+wait 60
+press SEL
+wait 250
+key 11 down
+wait 60
+key 11 up
+wait 60
+shot sel2.png
+expect pmute2 1
+expect mute2 0
+release SEL
+wait 80
+expect page 0
+expect mixlayer 2
+wait 1200
+shot l2m.png
+tap HOME
+wait 1300
+shot l1m.png
+press SEL
+wait 250
+key 9 down
+wait 60
+key 9 up
+wait 60
+expect mute1 1
+expect pmute1 0
+tap HOME
+wait 60
+expect mixlayer 2
+key 9 down
+wait 60
+key 9 up
+wait 60
+expect pmute1 1
+expect mute1 1
+release SEL
+wait 80
+expect page 0
+expect mixlayer 2
+# another page and home again: the first layer
+tap SEL
+wait 60
+expect page 1
+press SEL
+wait 250
+key 7 down
+wait 60
+key 7 up
+wait 60
+expect mute0 1
+expect pmute0 0
+key 7 down
+wait 60
+key 7 up
+wait 60
+expect mute0 0
+release SEL
+wait 80
+tap HOME
+wait 60
+expect page 0
+expect mixlayer 1
+# saved, and there after the power goes
+tap SAVE
+wait 600
+reboot
+wait 2500
+expect pvol0 65
+expect pvol1 55
+expect pvol2 80
+expect pvol3 0
+expect pmute1 1
+expect pmute2 1
+expect pmute0 0
+expect mute1 1
+expect vol0 70
+expect mixlayer 1
+# GLO: a tap is its page, and back; held, it stays where it is
+tap GLO
+wait 60
+expect page 2
+tap GLO
+wait 60
+expect page 0
+press GLO
+wait 400
+shot reset.png
+wait 300
+release GLO
+wait 60
+expect page 0
+# a track's sound takes its parts with it, and brings them back
+press GLO
+wait 40
+key 0 down
+wait 60
+key 0 up
+wait 40
+release GLO
+wait 80
+expect pvol0 75
+expect pvol1 75
+expect pvol2 80
+expect vol0 75
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 80
+expect pvol0 65
+expect pvol1 55
+expect vol0 70
+press GLO
+wait 40
+key 4 down
+wait 60
+key 4 up
+wait 40
+release GLO
+wait 80
+expect pvol2 75
+expect pvol3 75
+expect pvol0 65
+# everything
+press GLO
+wait 40
+key 26 down
+wait 60
+key 26 up
+wait 40
+release GLO
+wait 80
+expect pvol0 75
+expect pvol1 75
+expect pvol2 75
+expect pvol3 75
+expect pmute0 0
+expect pmute1 0
+expect pmute2 0
+expect pmute3 0
+press GLO
+wait 40
+tap OCT-
+wait 40
+release GLO
+wait 80
+expect pvol0 65
+expect pmute1 1
+expect pmute2 1
+expect mute1 1
+# a scene brings everybody in
+key 3 down
+wait 60
+key 3 up
+wait 100
+expect pmute1 0
+expect pmute2 0
+expect mute1 0
+expect pvol0 65
+press GLO
+wait 40
+key 26 down
+wait 60
+key 26 up
+wait 40
+release GLO
+wait 80
+# playing: a part mutes at once; on the way to a drop, with it
+tap PLAY
+wait 2500
+tap HOME
+wait 60
+press SEL
+wait 250
+key 9 down
+wait 60
+key 9 up
+wait 60
+expect pheard1 0
+key 9 down
+wait 60
+key 9 up
+wait 60
+expect pheard1 1
+release SEL
+wait 80
+tap REC
+wait 400
+expect brk 2
+press SEL
+wait 250
+key 7 down
+wait 60
+key 7 up
+wait 60
+expect pmute0 1
+expect pheard0 1
+shot seld.png
+release SEL
+wait 80
+wait 300
+shot brk.png
+wait 5000
+expect brk 0
+expect pheard0 0
+expect mixlayer 2
+# (over the count of a drop HOME does not turn the layer unseen)
+tap REC
+wait 300
+expect counting 1
+tap HOME
+wait 60
+expect mixlayer 2
+wait 5000
+shot play2.png
+expect cuts 0

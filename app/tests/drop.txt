@@ -1,0 +1,288 @@
+# REC let go anywhere in the bar: always a whole bar by itself (12 steps of climb at least, then the breath), then the drop on the bar line
+wait 600
+press REC
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+tap OCT-
+wait 40
+expect build 1
+release REC
+wait 40
+tap PLAY
+wait 2200
+press REC
+wait 1500
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 0
+wait 2700
+expect brk 0
+expect drops 1
+wait 300
+press REC
+wait 1623
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 1
+wait 2700
+expect brk 0
+expect drops 2
+wait 300
+press REC
+wait 1746
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 2
+wait 2700
+expect brk 0
+expect drops 3
+wait 300
+press REC
+wait 1869
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 3
+wait 2700
+expect brk 0
+expect drops 4
+wait 300
+press REC
+wait 1992
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 4
+wait 2700
+expect brk 0
+expect drops 5
+wait 300
+press REC
+wait 2115
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 5
+wait 2700
+expect brk 0
+expect drops 6
+wait 300
+press REC
+wait 2238
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 6
+wait 2700
+expect brk 0
+expect drops 7
+wait 300
+press REC
+wait 2361
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 7
+wait 2700
+expect brk 0
+expect drops 8
+wait 300
+press REC
+wait 2484
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 8
+wait 2700
+expect brk 0
+expect drops 9
+wait 300
+press REC
+wait 2607
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 9
+wait 2700
+expect brk 0
+expect drops 10
+wait 300
+press REC
+wait 2730
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 10
+wait 2700
+expect brk 0
+expect drops 11
+wait 300
+press REC
+wait 2853
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 11
+wait 2700
+expect brk 0
+expect drops 12
+wait 300
+press REC
+wait 2976
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 12
+wait 2700
+expect brk 0
+expect drops 13
+wait 300
+press REC
+wait 3099
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 13
+wait 2700
+expect brk 0
+expect drops 14
+wait 300
+press REC
+wait 3222
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 14
+wait 2700
+expect brk 0
+expect drops 15
+wait 300
+press REC
+wait 3345
+expect brk 1
+release REC
+wait 160
+expect brk 2
+expect drop_on_bar 1
+expect to_drop >12
+expect to_drop <31
+wait 1100
+expect brk 2
+expect drops 15
+wait 2700
+expect brk 0
+expect drops 16
+wait 300
+# a scene chosen on the way comes in with the drop, not before
+expect tension 50
+press REC
+wait 1800
+release REC
+wait 200
+key 8 down
+wait 40
+key 8 up
+expect tension 50
+wait 1600
+expect brk 2
+expect tension 50
+wait 2300
+expect brk 0
+expect tension 65
+expect cuts 0

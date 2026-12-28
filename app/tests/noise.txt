@@ -1,0 +1,95 @@
+# the noise is its knob: opening it brings it in from the bottom, closing it takes it out; the key cuts it
+wait 600
+master 4096
+tap FX
+wait 40
+key 20 down
+wait 30
+key 20 up
+wait 30
+key 20 down
+wait 30
+key 20 up
+wait 40
+expect fxon3 0
+tap EDIT
+wait 40
+expect page 7
+expect slot 3
+turn K1 -1
+wait 60
+expect fxtype3 10
+expect fxon3 0
+shot n_edit.png
+tap EDIT
+wait 40
+expect page 6
+peakreset
+wait 1500
+expect peak_db_max -60
+wav sweep.wav
+turn K4 4
+wait 400
+expect fxon3 1
+expect fxamt3 10
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+turn K4 4
+wait 400
+peakreset
+turn K4 4
+wait 400
+expect fxamt3 100
+expect peak_db_min -16
+shot n_open.png
+# the key cuts it; the reverb rings on
+key 20 down
+wait 30
+key 20 up
+wait 1500
+wavstop
+expect fxon3 0
+wait 7000
+peakreset
+wait 500
+expect peak_db_max -60
+# held, the key lets it through where it was
+key 20 down
+wait 500
+expect fxon3 1
+expect peak_db_min -16
+key 20 up
+wait 40
+expect fxon3 0
+# the next one starts from the bottom, and closing the knob takes it out
+turn K4 2
+wait 40
+expect fxon3 1
+expect fxamt3 5
+turn K4 -2
+wait 40
+expect fxon3 0
+turn K4 -3
+wait 40
+expect fxon3 0
+# in the editor the second knob opens it
+tap EDIT
+wait 40
+turn K2 8
+wait 40
+expect fxon3 1
+expect fxamt3 20
+shot n_edit2.png
+expect cuts 0

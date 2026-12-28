@@ -1,0 +1,139 @@
+# UMBRAL in the host simulator: ./build.sh --host, then
+#   app/build/host/umbral_host app/tests/basic.txt app/build/host
+wait 600
+shot boot.png
+expect play 0
+tap PLAY
+wait 60
+expect play 1
+expect chord 0
+wait 3000
+shot mix.png
+expect peak_db_min -14
+# the layers: SEL opens the last one, then the next; the last black key takes the open one out
+tap SEL
+wait 60
+expect page 1
+expect layer 0
+tap SEL
+wait 60
+expect layer 1
+expect mute1 0
+shot layer.png
+turn K1 4
+wait 60
+expect knob0 30
+key 25 down
+wait 40
+key 25 up
+wait 40
+expect mute1 1
+key 25 down
+wait 40
+key 25 up
+wait 40
+expect mute1 0
+turn SELECT 1
+wait 60
+shot sound.png
+turn SELECT 1
+tap HOME
+wait 60
+expect page 0
+turn K3 -4
+wait 60
+expect vol2 65
+turn K3 4
+turn PRESET 12
+turn ALGO 6
+wait 60
+expect tension 80
+expect space 65
+shot tension.png
+key 22 down
+wait 60
+key 22 up
+expect tension 50
+expect space 50
+# the left hand: a chord stays, the same key gives it back
+key 4 down
+wait 50
+key 4 up
+wait 300
+expect held_chord 2
+expect chord 2
+shot chord.png
+key 4 down
+wait 50
+key 4 up
+wait 300
+expect held_chord -1
+# the right hand: the scale of G minor from G (A4 - 2)
+key 12 down
+wait 60
+expect lead 67
+key 14 down
+wait 60
+expect lead 69
+key 16 down
+wait 60
+expect lead 70
+shot lead.png
+key 16 up
+wait 60
+expect lead 69
+key 14 up
+key 12 up
+wait 400
+# the break and the drop
+expect drops 0
+press REC
+wait 4500
+expect brk 1
+shot break.png
+release REC
+wait 300
+expect drops 0
+shot drop.png
+wait 3800
+expect drops 1
+expect brk 0
+expect bar <3
+wait 100
+# scenes and a new melody, at the next bar
+key 13 down
+wait 40
+key 13 up
+wait 2100
+tap SEQ
+wait 2100
+shot scene.png
+tap ARP
+wait 60
+expect autolead 0
+tap ARP
+tap GLO
+turn K1 2
+turn K2 3
+wait 60
+expect key 0
+expect bpm 125
+shot global.png
+turn K1 -2
+turn K2 -3
+tap SAVE
+wait 60
+expect store_writes 0
+expect cuts 0
+tap PLAY
+wait 60
+turn PRESET 4
+wait 40
+tap SAVE
+wait 60
+expect store_writes 1
+wait 6000
+reboot
+wait 600
+expect tension 60
+expect play 0

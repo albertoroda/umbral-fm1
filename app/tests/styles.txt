@@ -1,0 +1,73 @@
+# the scene goes with the style: its density, tension, mutes and lead are the new style's, but for what a hand has moved; and each
+# style keeps its own song, whatever is written in the others
+wait 2400
+tap GLO
+wait 200
+turn SELECT 2
+wait 500
+expect bank 2
+tap HOME
+wait 100
+key 8 down
+wait 60
+key 8 up
+wait 200
+expect density 85
+expect tension 60
+tap PLAY
+wait 1000
+tap GLO
+wait 100
+turn SELECT -2
+wait 2500
+expect bank 0
+expect scene 3
+expect density 100
+expect tension 65
+turn SELECT 1
+wait 2500
+expect bank 1
+expect density 100
+expect prog1 5
+turn SELECT 1
+wait 2500
+expect bank 2
+expect density 85
+expect prog2 5
+expect prog3 4
+# the groove: BERLIN's has its tune and no pads but the chord; UMBRAL's, everyone
+tap HOME
+wait 100
+key 3 down
+wait 60
+key 3 up
+wait 2500
+expect scene 1
+expect mute2 1
+expect autolead 1
+tap GLO
+wait 100
+turn SELECT -2
+wait 2500
+expect bank 0
+expect mute2 0
+expect autolead 0
+# what the player has moved stays
+turn PRESET 5
+wait 100
+expect tension 52
+turn SELECT 1
+wait 2500
+expect bank 1
+expect tension 52
+# saved and back: as it was left
+tap PLAY
+wait 300
+tap SAVE
+wait 500
+reboot
+wait 2500
+expect bank 1
+expect scene 1
+expect tension 52
+expect density 50
