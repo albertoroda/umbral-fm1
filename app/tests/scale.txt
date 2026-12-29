@@ -1,4 +1,13 @@
 # SCALE, the fourth knob of GLO: every part, the pads and the keys together (key of G: A's notes less two)
+# it opens in NOVA: this one is played in the first style
+wait 60
+tap GLO
+wait 60
+turn SELECT -1
+wait 60
+expect bank 0
+tap HOME
+wait 60
 wait 600
 expect scale 0
 expect leadkey5 75

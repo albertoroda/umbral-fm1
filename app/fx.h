@@ -133,7 +133,7 @@ static void fxs_run(fxs_t *s, float *l, float *r, float *sr, float *sd, int c)
         break;
     case FX_CRUSH: {
         float per = 1.0f + 23.0f * s->amt * s->amt, iq;
-        q = fm_exp2f(12.0f - 8.0f * s->a);
+        q = fm_exp2f(12.0f - 8.0f * s->a - 2.0f * fm_maxf(0.0f, s->a - 0.4f) * (1.0f / 0.6f));      /* (from twelve bits to two) */
         iq = 1.0f / q;
         for (n = 0; n < nch; n++) {
             float *o = ch[n], h = s->hold[n], hn = s->hn;

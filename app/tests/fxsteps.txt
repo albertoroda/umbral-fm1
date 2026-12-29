@@ -1,0 +1,36 @@
+# what is chosen from a few goes one by one, a click each, and stays inside
+wait 600
+tap FX
+wait 60
+key 17 down
+wait 60
+key 17 up
+wait 60
+tap EDIT
+wait 60
+expect slot 2
+expect fxtype2 2
+expect fxa2 90
+turn K3 1
+wait 60
+expect fxa2 83
+turn K3 -1
+wait 60
+expect fxa2 50
+shot time.png
+turn K3 -1
+wait 60
+expect fxa2 17
+turn K3 -1
+wait 60
+expect fxa2 17
+turn K3 1
+wait 60
+expect fxa2 50
+turn K3 9
+wait 60
+expect fxa2 83
+# its tone, a knob like any other
+turn K4 2
+wait 60
+expect fxa2 83

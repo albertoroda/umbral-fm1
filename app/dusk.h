@@ -24,7 +24,7 @@ static const float D_BLEN[DB_OWN] = {1.0f, 1.185f, 1.0f, 0.593f};         /* how
 #define DP_N 7
 static struct { float a, b, wa, wb, up, e, t, v, l, r, fall; int lead; } dp[DP_N];
 static uint32_t dp_at;
-static struct { float up, e, t, len, tone; } dps;         /* a run's steps: the player's envelope */
+static struct { float up, e, t, len, tone; } dps = {.len = 0.10f};         /* a run's steps: the player's envelope; len, how much of it is the thread */
 COLD static void dp_on(float note, float v, float pan, int lead)
 {
     const float w = mt_mtof(note) * MT_INV_SR;
@@ -32,8 +32,8 @@ COLD static void dp_on(float note, float v, float pan, int lead)
     dp[i].wa = 0.9982f * w;
     dp[i].wb = 1.0018f * w;
     dp[i].a = dp[i].b = dp[i].up = 0.0f;
-    dp[i].e = 0.90f;
-    dp[i].t = 0.10f;
+    dp[i].e = 1.0f - dps.len;
+    dp[i].t = dps.len;
     dp[i].fall = 0.0045f;
     dp[i].v = v;
     dp[i].l = 1.0f - pan;
@@ -41,9 +41,9 @@ COLD static void dp_on(float note, float v, float pan, int lead)
     dp[i].lead = lead;
 }
 /* added: to o[0], o[1] the arpeggio's, to o[2], o[3] the lead's */
-static void dp_run(float *const *o, int n, float bend)
+static void dp_run(float *const *o, int n, float bend, float cut)
 {
-    const float pb = fm_exp2f(bend * (1.0f / 12.0f)), tone = dps.tone, ku = dps.up;
+    const float pb = fm_exp2f(bend * (1.0f / 12.0f)), tone = cut == 0.0f ? dps.tone : fm_minf(1.9f, dps.tone * fm_exp2f(2.0f * cut)), ku = dps.up;
     int k, i;
     for (k = 0; k < DP_N; k++) {
         float *l = o[dp[k].lead ? 2 : 0], *r = o[dp[k].lead ? 3 : 1];

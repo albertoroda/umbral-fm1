@@ -1,4 +1,13 @@
 # which scene it is: its name on the mix, its key lit; the one to come announced; saved; back with an undo
+# it opens in NOVA: this one is played in the first style
+wait 60
+tap GLO
+wait 60
+turn SELECT -1
+wait 60
+expect bank 0
+tap HOME
+wait 60
 wait 2400
 expect scene -1
 shot none.png

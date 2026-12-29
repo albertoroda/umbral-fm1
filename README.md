@@ -63,7 +63,7 @@ installs over UMBRAL in the same way.
 
 If the FM-1 does not start, hold OCT- while you switch it on: it waits for an update over USB.
 
-UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.35 is `FM-1_54033500`).
+UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.36 is `FM-1_54033600`).
 
 ## Sounds
 

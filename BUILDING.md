@@ -13,7 +13,7 @@ A C compiler and Python 3 are enough:
 ## The firmware
 
     base/tools/setup_toolchain.sh   # JieLi's toolchain and the three SDK files the package needs
-    ./build.sh --release 3.35       # app/build/umbral-3.35.fwsc
+    ./build.sh --release 3.36       # app/build/umbral-3.36.fwsc
 
 The toolchain is for Linux on x86-64; on a Mac the build runs it in a container (Docker Desktop). `JIELI_TOOLCHAIN` and
 `AC79_SDK` say where the toolchain and the SDK are, if they are somewhere else. fm1-base's README has the details.

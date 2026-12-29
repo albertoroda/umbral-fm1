@@ -14,7 +14,7 @@
  *                    the drums, a step sequencer: black keys 1-8 choose the drum, the white ones are its steps
  *   REC held         the break, climbing. Let go, whole bars finish the climb by themselves to the drop, counted on the screen;
  *                    mutes, scenes and patterns chosen meanwhile come in with it. K1-K4 the break's own filter, noise, reverb
- *                    and echo, until the drop; with REC held, SELECT is the kind of drop and OCT- OCT+ the climb's bars, 1 to 8
+ *                    and echo, until the drop; SELECT is the kind of drop, up to the last beat, and with REC held OCT- OCT+ the climb's bars
  *   PLAY  ARP the melody plays by itself  GLO key, tempo, swing, scale; SELECT there the style: other sounds, other phrases, each
  *                    with its own song  SAVE  OCT-+ the lead's octave (NOVA: EDIT's lead is a tune of eight bars, and they go through them)
  *   GLO held         the resets. White keys 1-4 a track's sound, 5-8 what it plays, 16 everything; black keys 1-5 a scene
@@ -198,6 +198,7 @@ static void settings_load(void)
     eng_defaults();
     if (!old && !old3 && !old4 && !old5 && !old6 && (n != (int)sizeof set || set.magic != SET_MAGIC)) {
         dusk_load();
+        eng_bank_now(BK_NOVA);                   /* nothing saved: it opens with this one */
         return;
     }
     for (l = 0; l < NLAYERS; l++) {
@@ -713,6 +714,20 @@ static void slot_amt(int i, int32_t e)           /* how much of it; the noise is
     if (hand)
         ctl.fx_on[i] = ctl.fx[i].amt > 0.0f;
 }
+/* what an effect's first control goes through one by one, a click each: the echo's times, the roll's rates, the filter's two, the gate's
+ * patterns; 0, it is a knob like any other */
+static int fx_choices(int type) { return type == FX_ECHO || type == FX_ROLL ? 3 : type == FX_FILTER ? 2 : type == FX_GATE ? 5 : 0; }
+static void slot_a(volatile fx_t *x, int32_t e)
+{
+    const int n = fx_choices(x->type);
+    int32_t at;
+    if (!n) {
+        turn(&x->a, e);
+        return;
+    }
+    at = n == 2 ? x->a >= 0.5f : (int32_t)(x->a * ((float)n - 0.01f));
+    x->a = ((float)clamp(at + e, 0, n - 1) + 0.5f) / (float)n;
+}
 static void slot_type(int e)                     /* the next effect this slot may have */
 {
     int t = ctl.fx[ui.slot].type, w = ctl.fx[ui.slot].where, i;
@@ -933,6 +948,8 @@ static void the_one_before(void)                 /* SEQ held, OCT-: as many time
 
 static int rec_held(void) { return !ui.rec_dn && (ui.btn >> B_REC & 1u); }
 static int counting(void) { return ctl.play && (rec_held() || ctl.brk_hit || (eng.brk && !ui.peek)); }    /* the break's screen, and its knobs */
+/* SELECT is which drop it is: with REC held, and after, until the last beat (but on GLO's page, where it is the style) */
+static int drop_open(void) { return rec_held() || (counting() && eng.brk < 3 && eng.to_drop > DROP_SET && ui.page != PG_GLOBAL); }
 static void climb(int d)                         /* REC held, OCT- OCT+: how long the climb is */
 {
     char t[12];
@@ -1112,7 +1129,9 @@ static void encoder(int r, int32_t e)
         turn(&ctl.bfx[k], e);
         if (k == BF_FILTER && fm_fabsf(ctl.bfx[k] - 0.5f) < 0.004f)
             ctl.bfx[k] = 0.5f;
-    } else if (r == KN_SOUND && rec_held()) {
+    } else if (r == KN_SOUND && (rec_held() || (counting() && ui.page != PG_GLOBAL))) {
+        if (!drop_open())
+            return;
         ctl.drop = (uint8_t)((ctl.drop + (e > 0 ? 1 : NDROPS - 1)) % NDROPS);
         app_say("DROP", DROP[ctl.drop]);
     } else if (r == KN_SOUND && (ui.page == PG_FX || ui.page == PG_FXEDIT)) {
@@ -1166,8 +1185,10 @@ static void encoder(int r, int32_t e)
             slot_amt(ui.slot, e);
         else if (k == 1 && eng_fx_where(x->type))
             x->where = (uint8_t)clamp((int32_t)x->where + e, 0, FX_ALL);
-        else if (k > 1 && FXN[x->type][k])
-            turn(k == 2 ? &x->a : &x->b, e);
+        else if (k == 2 && FXN[x->type][k])
+            slot_a(x, e);
+        else if (k == 3 && FXN[x->type][k])
+            turn(&x->b, e);
     } else if (ui.page == PG_LAYER)
         turn(&ctl.p[l][k], e);
     else if (ui.page == PG_MIX)
@@ -1741,15 +1762,15 @@ static void s_break(void)                        /* the break: how long, its fou
     if (eng_new_waiting())
         cat(t, t[0] ? " + NEW PATTERN" : "NEW PATTERN");
     if (!t[0]) {
-        cat(t, "SELECT: ");
+        if (drop_open())
+            cat(t, "SELECT: ");
         cat(t, DROP[ctl.drop]);
         if (eng.brk < 2) {
             cat(t, "   OCT: ");
             num(n, b);
             cat(t, b);
             cat(t, n > 1 ? " BARS" : " BAR");
-        } else
-            copy20(t, DROP[ctl.drop]);
+        }
     }
     centre(0, 240, 102, &FONT_XS, t, RGB(255, 184, 60));
     cv_blit(0, 28);
@@ -2063,6 +2084,8 @@ int app_expect(const char *w, int *got)
     else if (!strcmp(w, "drops")) *got = eng.drops;
     else if (!strcmp(w, "to_drop")) *got = eng.to_drop;
     else if (!strcmp(w, "drop_type")) *got = ctl.drop;
+    else if (!strcmp(w, "drop_kind")) *got = eng_drop_kind();          /* the one coming, or that came */
+    else if (!strncmp(w, "fxa", 3) && w[3] >= '0' && w[3] <= '3') *got = pc(ctl.fx[w[3] - '0'].a);
     else if (!strcmp(w, "scene")) *got = ctl.scene;
     else if (!strcmp(w, "mixlayer")) *got = subs() + 1;
     else if (!strncmp(w, "pvol", 4)) *got = pc(ctl.sub[atoi(w + 4) % NSUBS]);

@@ -1,4 +1,13 @@
 # the kinds of drop: chosen with REC held and SELECT; whichever it is, a whole bar and then the bar line
+# it opens in NOVA: this one is played in the first style
+wait 60
+tap GLO
+wait 60
+turn SELECT -1
+wait 60
+expect bank 0
+tap HOME
+wait 60
 wait 600
 press REC
 wait 40

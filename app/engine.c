@@ -492,6 +492,9 @@ COLD static void scene_follows(int old)
 #undef FOLLOW
 }
 int eng_scene_waiting(void) { return scene_next; }
+#ifdef PLAT_HOST
+int eng_drop_kind(void) { return sq.drop; }
+#endif
 
 /* the slot an effect is on in now, or -1 */
 COLD static int fx_at(int type)
@@ -779,7 +782,8 @@ COLD static void step(float at)
         sq.climb = 16u * BUILD_BARS(ctl.build);
         sq.drop_at = (s / 16u + (st > 2u)) * 16u + sq.climb;
         sq.drop = ctl.drop % NDROPS;
-    }
+    } else if (sq.brk == 2 && s + DROP_SET < sq.drop_at)
+        sq.drop = ctl.drop % NDROPS;             /* (on its way, it can still be another) */
     if (sq.hit > 0)
         sq.hit--;
     breath = sq.drop == DT_ROLL ? 2u : sq.drop == DT_STRAIGHT ? 0u : 4u;
@@ -891,8 +895,8 @@ COLD static void step(float at)
             dr_ev(at, DR_TOM, t * (0.55f + (du ? 0.05f : 0.15f) * mt_randf(&hum)), st, song.dr.mine >> DR_TOM & 1u ? 0.0f : (float)(bar & 3u), tune);
         dr_ev(at, DR_CRASH, dr_hit(DR_CRASH, st, dens, 0.0f), st, hats, tune);
     }
-    if (!gap && sq.brk >= 2 && tops && ro < 0 && left <= sq.climb && (sq.drop == DT_ROLL || (sq.drop == DT_STRAIGHT && left <= 4u))) {
-        /* the snares: four to the bar for half of the way, eight, and in the last bar sixteen and thirty-two, each a little
+    if (!gap && sq.brk >= 2 && (tops || !drums) && ro < 0 && left <= sq.climb && (sq.drop == DT_ROLL || (sq.drop == DT_STRAIGHT && left <= 4u))) {
+        /* the snares, with the drums out too (as the player's roll): four to the bar for half of the way, eight, and in the last bar sixteen and thirty-two, each a little
          * higher and harder; or the last four, straight in */
         int one = sq.climb == 16u || sq.drop == DT_STRAIGHT;
         uint32_t k = 16u - left, k0 = sq.climb - left;
@@ -1683,7 +1687,7 @@ static void dusk_b(void)
             default: break;
             }
         }
-        dp_run(o, CHUNK, bend);
+        dp_run(o, CHUNK, bend, cut);
         for (q = 0; q < SV_N; q++)
             if (sv[q].on || sv[q].e >= 1e-4f) {
                 sv_air();
@@ -1993,6 +1997,7 @@ COLD static void envelopes(void)                      /* only when a knob has mo
             if (l == L_MELODY) {
                 bl.e_a = x[EN_A]; bl.e_d = x[EN_D]; bl.e_s = x[EN_S]; bl.e_r = x[EN_R];
                 svs.e_a = x[EN_A]; svs.e_d = x[EN_D]; svs.e_s = x[EN_S]; svs.e_r = x[EN_R];
+                dps.len = x[EN_S] == 0.0f ? 0.10f : 0.10f * fm_exp2f(2.5f * x[EN_S]);
                 dps.up = mt_coef(0.004f * fm_minf(8.0f, x[EN_A]), MT_SR);
                 dps.e = fm_expf(-(float)CHUNK / (0.052f * x[EN_D] * MT_SR));
                 dps.t = fm_expf(-(float)CHUNK / (0.26f * x[EN_R] * MT_SR));
@@ -2166,7 +2171,7 @@ static int desk_of = -1, desk_new;               /* the bank the desk is set for
 COLD static void desk_gains(void)
 {
     G_KICK = DB(1.0f); G_CLAP = DB(nv ? -1.0f : -2.0f); G_HAT = DB(nv ? 8.5f : 7.0f); G_TOM = DB(-9.0f); G_RUM = DB(-13.0f); G_BASS = DB(nv ? 8.0f : 5.3f);
-    G_SEQ = DB(nv ? -3.3f : -1.0f); G_LEAD = DB(nv ? -2.0f : -1.5f); G_PAD = DB(1.0f); G_RISE = DB(-5.0f); G_DLY = DB(-2.0f); G_WID = DB(-9.0f);
+    G_SEQ = DB(nv ? -3.3f : -1.0f); G_LEAD = DB(nv ? -3.5f : -1.5f); G_PAD = DB(1.0f); G_RISE = DB(-5.0f); G_DLY = DB(-2.0f); G_WID = DB(-9.0f);
     if (be) {
         G_KICK = DB(-0.8f); G_CLAP = DB(-6.0f); G_HAT = DB(9.5f); G_TOM = DB(-9.0f); G_BASS = DB(-6.5f);
         G_SEQ = DB(-28.0f); G_LEAD = DB(-9.0f); G_PAD = DB(-6.0f); G_RISE = DB(-7.0f); G_DLY = DB(-2.0f); G_WID = DB(-9.0f);

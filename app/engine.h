@@ -55,6 +55,7 @@ enum { PT_BASS = 1, PT_SEQ = 2, PT_LEAD = 4, PT_PROG = 8, PT_TOM = 16, PT_DRUM =
 /* the drops: the climb and a beat of silence; a snare roll that doubles; no silence, straight in; the whole mix stopped as
  * a tape is; the reverb alone over the last beat; and one that lands without its kick, which comes a bar later */
 enum { DT_CLASSIC, DT_ROLL, DT_STRAIGHT, DT_TAPE, DT_WASH, DT_LATE, NDROPS };
+#define DROP_SET 4u                      /* steps before it, when its kind is settled */
 enum { SC_MINOR, SC_DORIAN, SC_PHRYGIAN, SC_HARMONIC, NSCALES };
 /* the banks: whole styles. Each has its own sounds (every track's first preset), its own way of writing, its mix; and remembers its own
  * song and how its tracks are set. The levels, the mutes, the scene and the effects are the player's and stay */
@@ -148,6 +149,9 @@ void eng_drum_set(int d, int st, int v); /* the player's: from here on the drum 
 void eng_song_fix(song_t *s);            /* a saved one, every value within its limits */
 void eng_bank_get(int b, song_t *s, tones_t *p);         /* a bank's song and settings, sounding or not (main loop) */
 void eng_bank_put(int b, const song_t *s, const tones_t *p);     /* and back, stopped; either may be 0 */
+#ifdef PLAT_HOST
+int eng_drop_kind(void);
+#endif
 void eng_bank_now(int b);                /* stopped: this one, at once */
 void eng_scene(int s);                   /* at the next bar */
 int eng_scene_waiting(void);             /* the scene to come, or -1 */

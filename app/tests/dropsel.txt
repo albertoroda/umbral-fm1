@@ -1,0 +1,55 @@
+# the kind of drop: chosen with REC held it is the one that comes; let go it can still be another, until the last beat; with the
+# drums out the snares sound all the same; stopped it is chosen too
+wait 600
+press REC
+wait 60
+turn SELECT 1
+wait 60
+expect drop_type 1
+turn SELECT -1
+wait 60
+expect drop_type 0
+release REC
+wait 60
+tap PLAY
+wait 2500
+press REC
+wait 1200
+turn SELECT 1
+wait 60
+turn SELECT 1
+wait 60
+turn SELECT 1
+wait 60
+release REC
+wait 250
+expect brk 2
+expect drop_kind 3
+# let go: another
+turn SELECT 1
+wait 200
+expect drop_type 4
+expect drop_kind 4
+shot count.png
+wait 5000
+expect drops 1
+expect drop_kind 4
+# in the last beat it is settled, and SELECT does nothing else unseen
+press REC
+wait 40
+tap OCT-
+wait 1200
+release REC
+wait 250
+expect brk 2
+expect drop_kind 4
+wait 1780
+expect to_drop <5
+expect counting 1
+turn SELECT 1
+wait 60
+expect drop_type 4
+expect sound0 0
+wait 3000
+expect drops 2
+expect drop_kind 4
