@@ -37,6 +37,7 @@ Four sonic worlds, each with its own sounds, its own patterns and its own charac
 - Breaks and builds with six kinds of drop, always on the bar.
 - Chords under your left hand and a lead under your right, locked to the scale.
 - Live recording of your chord progressions and melodies.
+- Stereo recording on your computer over USB, with nothing to install.
 - New patterns every time you press SEQ.
 - Eleven performance effects.
 - A step sequencer and a drum machine, for when you want to go deeper.
