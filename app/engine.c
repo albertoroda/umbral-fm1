@@ -2448,6 +2448,31 @@ COLD static void controls(void)                       /* once a block: knobs, te
 }
 
 /* a layer, ready but for its movement across, its effects and the slots' own sends: into the mix */
+#if PLAT_USB_CH >= 2 * NLAYERS
+/* a track by itself, to the computer: its two channels of the USB audio, after its volume, its pan and its own effects, before
+ * what all share (the echo, the reverb, the break's filters, the master). At one level whatever the MASTER wheel says.
+ * It adds (the platform clears each block): the crash and the drop's boom, made after the tracks, join the drums */
+#define STEM_G 9000.0f
+static void stem_out(int k, int c, const float *l, const float *r)
+{
+    uint32_t run, i = 0, j;
+    while (i < CHUNK) {
+        int16_t *p = plat_usb_ch((uint32_t)(c * CHUNK) + i, &run);
+        if (!p)                                  /* (nobody records) */
+            return;
+        p += 2 * k;
+        if (run > CHUNK - i)
+            run = CHUNK - i;
+        for (j = 0; j < run; j++, i++, p += PLAT_USB_CH_STRIDE) {
+            p[0] = (int16_t)fm_maxf(-32767.0f, fm_minf(32767.0f, (float)p[0] + STEM_G * l[i]));
+            p[1] = (int16_t)fm_maxf(-32767.0f, fm_minf(32767.0f, (float)p[1] + STEM_G * r[i]));
+        }
+    }
+}
+#else
+#define stem_out(k, c, l, r) ((void)0)
+#endif
+
 static void layer_out(int k, int c, float *l, float *r, float *s1, float *s2, float p, float dp, float *met)
 {
     float m = met[k], x, y, dx, dy, f = (float)(c * CHUNK) * (1.0f / BLK);
@@ -2467,6 +2492,7 @@ static void layer_out(int k, int c, float *l, float *r, float *s1, float *s2, fl
             m_xr[i] += (l[i] + r[i]) * y;
         }
     }
+    stem_out(k, c, l, r);
     for (i = 0; i < CHUNK; i++) {
         m = fm_maxf(m, fm_fabsf(l[i]));
         m_l[i] += l[i];
@@ -2739,6 +2765,11 @@ void eng_render(int32_t *lr, uint32_t n, float gain)
             noise(d);
             TM(TM_DESK, t);
             /* the riser and the crash; then the space, ducked, so the hits stay in front */
+            float hit[2][CHUNK];                 /* the crash and the boom, for the drums' own channels */
+            const int hits = cr_e.v > 1e-4f || bm.on;
+            if (hits)
+                for (i = 0; i < CHUNK; i++)
+                    hit[0][i] = hit[1][i] = 0.0f;
             for (i = 0, f = f0; i < CHUNK; i++, f += df) {
                 float L = m_l[i], R = m_r[i], sr = m_sr[i], sd = m_sd[i], p, q;
                 z = was.rise + (now.rise - was.rise) * f;
@@ -2752,6 +2783,7 @@ void eng_render(int32_t *lr, uint32_t n, float gain)
                     y *= y * 0.32f;
                     x = y * mt_svfx(&cr_l, mt_randf(&crn[0]), &crash_c).hp;
                     y *= mt_svfx(&cr_r, mt_randf(&crn[1]), &crash_c).hp;
+                    if (hits) { hit[0][i] = x; hit[1][i] = y; }
                     L += x; R += y; sr += (dv_was[DR_CRASH] + (dv_now[DR_CRASH] - dv_was[DR_CRASH]) * f) * (x + y);
                 }
                 sd *= was.dly + (now.dly - was.dly) * f;
@@ -2781,6 +2813,8 @@ void eng_render(int32_t *lr, uint32_t n, float gain)
                     x = e * DUCK(d[i], 0.85f) * fm_tanhf(1.5f * fm_sin_turns(ph));
                     m_l[i] += x;
                     m_r[i] += x;
+                    hit[0][i] += x;
+                    hit[1][i] += x;
                 }
                 bm.ph = ph;
                 bm.up = u1;
@@ -2788,6 +2822,8 @@ void eng_render(int32_t *lr, uint32_t n, float gain)
                 bm.fall *= 1.0f - 11.0f * CHUNK / 44100.0f;
                 bm.on = n1 > 0.004f && !sq.brk && ctl.play && !eng.mute[L_DRUMS] && !eng.smute[SB_KICK];
             }
+            if (hits)
+                stem_out(L_DRUMS, c, hit[0], hit[1]);
             for (k = 0; k < ins[NLAYERS].n; k++)
                 fxs_run(ins[NLAYERS].s[k], m_l, m_r, 0, 0, c);
             /* NOVA: with no kick to hold the limiter down everything else would swell to fill the hole, and the kick's return would push it

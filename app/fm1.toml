@@ -23,4 +23,7 @@ screenshot = "docs/card.png"
 input_hz = 5000                # the key and LED scan: 7.5 % of the first core at the usual 10000
 audio_ahead = true             # a block ahead: a peak at a chord does not break the sound (5.8 ms more latency)
 font_trim = true               # each glyph stored as its lit box only: the same pixels, half the flash
+usb_audio_channels = 10        # the master on 1 and 2, then the drums, the bass, the synth and the pads, in stereo
+ram_layout = "packed"          # one budget for the RAM: the room the ten channels need
+font_pack = true               # and Huffman-coded: the same pixels
 boot_pack = true               # what the start copies to the RAM, stored packed: the room the notes over USB need

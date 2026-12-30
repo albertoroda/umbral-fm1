@@ -7,6 +7,9 @@
 #define APP_NAME "UMBRAL"
 #define APP_SPLASH                       /* splash.h: the first screen */
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms */
+#define FM1B_UAC_DEEP 1                  /* the USB audio input a block more in hand: a render takes most of its time here, and with ten
+                                          * channels a shorter ring drops one block in five */
+#define APP_FONT_CACHE 6144u             /* the glyphs drawn lately, unpacked (fm1.toml font_pack) */
 #define APP_TOUCH                        /* the lead's velocity (lib/touch.h) */
 
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_TUNE, OBJ_DUSK, OBJ_NOBJ };   /* (OBJ_TUNE: UMBRAL's lead, once one is recorded; OBJ_DUSK: that bank) */
