@@ -8,6 +8,10 @@
 [Install it](https://thefirmwarehub.com/firmware/umbralmelodictechnogroov/) ·
 [Read the manual](https://afroda.dev/en/audio/umbral/manual)
 
+| [![UMBRAL: the demo](https://i.ytimg.com/vi/SR8ZpG0kKx4/maxresdefault.jpg)](https://youtu.be/SR8ZpG0kKx4) | [![UMBRAL: MIDI and stems into a DAW](https://i.ytimg.com/vi/MGS6iIiI6Kc/maxresdefault.jpg)](https://youtu.be/MGS6iIiI6Kc) |
+| :---: | :---: |
+| **[▶ Watch the demo](https://youtu.be/SR8ZpG0kKx4)**<br>Scenes, tension, chords, the drop and the four styles | **[▶ From UMBRAL to your DAW](https://youtu.be/MGS6iIiI6Kc)**<br>Its ideas as MIDI and multitrack audio, and Logic Pro set up |
+
 Press PLAY and let the music unfold.
 
 UMBRAL turns your FM-1 into a self-playing melodic techno instrument. Drums, bass, synth and pads come together in
