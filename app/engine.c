@@ -2159,7 +2159,7 @@ static void noise(const float *d)
 }
 
 /* what each drum sends to the reverb: as it was made (UMBRAL, NOVA), and all of it */
-static const float DV_MADE[NBANKS][NDRUMS] = {{0, 0.25f, 0.45f, 0.05f, 0, 0.7f, 0, 0.7f}, {0, 0.25f, 0.55f, 0.03f, 0, 0.7f, 0, 0.7f}, {0, 0.25f, 0.30f, 0.16f, 0, 0.7f, 0, 0.7f}, {0, 0.25f, 0.34f, 0.10f, 0, 0.7f, 0, 0.7f}};
+static const float DV_MADE[NBANKS][NDRUMS] = {{0, 0.25f, 0.45f, 0.05f, 0, 0.7f, 0, 0.7f}, {0, 0.25f, 0.35f, 0.03f, 0, 0.7f, 0, 0.7f}, {0, 0.25f, 0.30f, 0.16f, 0, 0.7f, 0, 0.7f}, {0, 0.25f, 0.34f, 0.10f, 0, 0.7f, 0, 0.7f}};
 static const float DV_MAX[NDRUMS] = {0.7f, 1.5f, 1.8f, 0.6f, 0, 1.8f, 0, 1.8f};
 static float dv_was[NDRUMS], dv_now[NDRUMS];
 COLD static float dv_of(int d)
@@ -2170,7 +2170,7 @@ COLD static float dv_of(int d)
 static int desk_of = -1, desk_new;               /* the bank the desk is set for; it has just been set */
 COLD static void desk_gains(void)
 {
-    G_KICK = DB(1.0f); G_CLAP = DB(nv ? -1.0f : -2.0f); G_HAT = DB(nv ? 8.5f : 7.0f); G_TOM = DB(-9.0f); G_RUM = DB(-13.0f); G_BASS = DB(nv ? 8.0f : 5.3f);
+    G_KICK = DB(1.0f); G_CLAP = DB(nv ? -3.0f : -2.0f); G_HAT = DB(nv ? 8.5f : 7.0f); G_TOM = DB(-9.0f); G_RUM = DB(-13.0f); G_BASS = DB(nv ? 8.0f : 5.3f);
     G_SEQ = DB(nv ? -3.3f : -1.0f); G_LEAD = DB(nv ? -3.5f : -1.5f); G_PAD = DB(1.0f); G_RISE = DB(-5.0f); G_DLY = DB(-2.0f); G_WID = DB(-9.0f);
     if (be) {
         G_KICK = DB(-0.8f); G_CLAP = DB(-6.0f); G_HAT = DB(9.5f); G_TOM = DB(-9.0f); G_BASS = DB(-6.5f);

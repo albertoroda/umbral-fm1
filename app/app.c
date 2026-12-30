@@ -1405,23 +1405,24 @@ static const char *count(char *t)                /* bars to the drop; in the las
     return t;
 }
 /* the battery: three bars green, two yellow, one red, none a red outline; a bolt on green while a USB host powers it */
-static void battery(int32_t x)
+static int32_t battery(void)                     /* in the corner; where what is beside it ends */
 {
-    const int32_t b = plat_battery();
+    const int32_t b = plat_battery(), x = 216;
     const uint16_t c = b > 2 ? FXRGB : b > 1 ? RGB(255, 214, 10) : RGB(255, 59, 48);
     int32_t i;
     if (b < 0)
-        return;
+        return 236;
     box(x, 8, 18, 11, c);
     cv_rect(x + 18, 11, 2, 5, c);
     if (b > 3) {
         for (i = 0; i < 7; i++)
             cv_rect(x + (i < 4 ? 10 - i : 14 - i), 10 + i, i == 3 ? 5 : 2, 1, C_BLACK);
-        return;
+        return 208;
     }
     cv_rect(x + 1, 9, 16, 9, C_BLACK);
     for (i = 0; i < b; i++)
         cv_rect(x + 2 + 5 * i, 10, 4, 7, c);
+    return 208;
 }
 static void s_head(void)                         /* 0..27: the name or a message; key and tempo */
 {
@@ -1446,51 +1447,45 @@ static void s_head(void)                         /* 0..27: the name or a message
         int32_t x = cv_text(4, 5, &FONT_B, ui.msg[0], C_WHITE);
         cv_text(x + 8, 5, &FONT_B, ui.msg[1], RGB(255, 184, 60));
     } else {
-        cv_text(4, 5, &FONT_B, title(), layer_page() ? LRGB(ui.layer) : ui.page == PG_FX || ui.page == PG_FXEDIT ? FXRGB : C_WHITE);
+        const char *sub = 0;                     /* beside the name: whose page it is, the sound, the bar, the render's share of its time */
+        int32_t x = 8 + cv_text(4, 5, &FONT_B, title(), layer_page() ? LRGB(ui.layer) : ui.page == PG_FX || ui.page == PG_FXEDIT ? FXRGB : C_WHITE);
         if (ui.page == PG_ENV || ui.page == PG_LFO)
-            cv_text(12 + text_w(&FONT_B, title()), 6, &FONT_XS, LNAME[ui.layer], C_GRAY);
+            sub = LNAME[ui.layer];
+        if (ui.page == PG_LAYER)
+            sub = sound_name(ui.layer);
         if (drumming())
-            cv_text(12 + text_w(&FONT_B, title()), 6, &FONT_XS, DNAME[ui.inst], C_WHITE);
-        if (ui.page == PG_EDIT && tuning() && !glo_held()) {
-            copy20(t, "BAR ");
-            num(ui.bar + 1, n);
+            sub = DNAME[ui.inst];
+        if (ui.page == PG_GLOBAL || (ui.page == PG_EDIT && tuning() && !glo_held())) {
+            copy20(t, ui.page == PG_GLOBAL ? "CPU " : "BAR ");
+            num(ui.page == PG_GLOBAL ? (int32_t)plat_cpu_pct() : ui.bar + 1, n);
             cat(t, n);
-            cv_text(12 + text_w(&FONT_B, title()), 6, &FONT_XS, t, C_WHITE);
+            sub = t;
         }
+        if (sub)
+            x = 8 + cv_text(x, 6, &FONT_XS, sub, ui.page == PG_EDIT ? C_WHITE : C_GRAY);
         if (ui.page == PG_MIX && !glo_held()) {  /* which layer of the mix; the other one's number is red if something is out in it */
-            int32_t x = 12 + text_w(&FONT_B, title());
             for (i = 0; i < 2; i++, x += 18) {
                 int me = ui.sub == i;
                 box(x, 6, 16, 16, me ? C_WHITE : hidden_mute(i) ? C_HOT : C_LINE);
                 centre(x, 16, 6, &FONT_XS, i ? "2" : "1", me ? C_BLACK : hidden_mute(i) ? C_WHITE : C_GRAY);
             }
         }
-        if (ui.page == PG_GLOBAL) {              /* the render's share of its time */
-            copy20(t, "CPU ");
-            num((int32_t)plat_cpu_pct(), n);
-            cat(t, n);
-            cv_text(12 + text_w(&FONT_B, title()), 6, &FONT_XS, t, C_GRAY);
-        }
-        if (ui.page == PG_LAYER)
-            cv_text(12 + text_w(&FONT_B, title()), 6, &FONT_XS, sound_name(ui.layer), C_GRAY);
         i = eng_scene_waiting();
-        if (ui.page == PG_MIX && !glo_held() && i >= 0 && eng.brk < 2) {        /* and the one the next bar brings */
+        if (ui.page == PG_MIX && !glo_held() && i >= 0) {        /* the scene the next bar brings; or key and tempo */
             copy20(t, "> ");
             cat(t, SCNAME[i]);
-            cv_text(236 - text_w(&FONT_XS, t), 6, &FONT_XS, t, RGB(255, 184, 60));
-        }
-        chord_name(0, t);
-        cat(t, "  ");
-        num(ctl.bpm, n);
-        cat(t, n);
-        if (ui.page == PG_GLOBAL)                /* (both are below; what turns the styles is not) */
+        } else if (ui.page == PG_GLOBAL) {       /* (both are below; what turns the styles is not) */
+            i = -1;
             copy20(t, "SELECT: STYLE");
-        if (eng.brk < 2 && (ui.page != PG_MIX || glo_held() || i < 0)) {
-            i = 236 - text_w(&FONT_XS, t);
-            cv_text(i, 6, &FONT_XS, t, C_GRAY);
-            if (ui.page == PG_MIX)
-                battery(i - 28);
+        } else {
+            i = -1;
+            chord_name(0, t);
+            cat(t, "  ");
+            num(ctl.bpm, n);
+            cat(t, n);
         }
+        if (eng.brk < 2)
+            cv_text(battery() - text_w(&FONT_XS, t), 6, &FONT_XS, t, i < 0 ? C_GRAY : RGB(255, 184, 60));
     }
     if (eng.brk >= 2) {                          /* wherever the player is: when it comes */
         int32_t w = text_w(&FONT_B, count(t));
