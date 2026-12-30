@@ -345,7 +345,8 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     seen.btn |= b;
     uint32_t pkt;
     int port;
-    while (plat_midi_in(&pkt, &port)) { }        /* (MIDI in: not yet) */
+    while (plat_midi_in(&pkt, &port))
+        eng_midi_in(pkt);
     eng_render(lr, n, (float)master_q12 * (8300000.0f / 4096.0f));
 }
 void app_panic(void) { eng_silence(); }
@@ -1482,6 +1483,8 @@ static void s_head(void)                         /* 0..27: the name or a message
             chord_name(0, t);
             cat(t, "  ");
             num(ctl.bpm, n);
+            if (eng_synced() && x + text_w(&FONT_XS, t) + text_w(&FONT_XS, "SYNC ") + text_w(&FONT_XS, n) <= battery())
+                cat(t, "SYNC ");                 /* (a computer's clock sets it; where there is room to say so) */
             cat(t, n);
         }
         if (eng.brk < 2)
@@ -1829,7 +1832,7 @@ static void s_main(void)                         /* 28..147: the mix, a layer's 
                 centre(x, 60, 33, &FONT_XS, SCALE[ctl.scale], C_WHITE);
             else
                 centre(x, 60, 31, &FONT_B, t, C_WHITE);
-            centre(x, 60, 72, &FONT_XS, G[i], C_GRAY);
+            centre(x, 60, 72, &FONT_XS, i == 1 && eng_synced() ? "SYNC" : G[i], C_GRAY);
             continue;
         }
         v = subs() ? ctl.sub[i] : ui.page == PG_MIX ? ctl.p[i][P_VOL] : ctl.p[ui.layer][i];
@@ -1930,7 +1933,7 @@ static uint32_t sig(int s)
                 h = mix(h, song.prog[i] | (uint32_t)ui.rec_ch[i] << 8);
         }
         h = mix(h, eng.brk < 2 ? 0u : eng.to_drop > 16u ? 100u + (eng.to_drop + 15u) / 16u : (eng.to_drop + 3u) / 4u);
-        h = mix(mix(mix(h, ((uint32_t)ctl.key & 255u) | (uint32_t)ctl.scale << 8), ctl.bpm), ui.msg_until != 0u);
+        h = mix(mix(mix(h, ((uint32_t)ctl.key & 255u) | (uint32_t)ctl.scale << 8), ctl.bpm | (uint32_t)eng_synced() << 8), ui.msg_until != 0u);
         if (ui.page == PG_GLOBAL)
             h = mix(h, plat_cpu_pct());
         for (i = 0; i < 20u && ui.msg_until; i++)
@@ -1947,7 +1950,7 @@ static uint32_t sig(int s)
             return mix(h, (uint32_t)(eng_scene_waiting() + 1) << 1 | (uint32_t)eng_new_waiting());
         }
         h = mix(mix(mix(h, ui.page), ui.layer), (uint32_t)(ctl.key & 255) << 16 | (uint32_t)ctl.bpm << 8 | ctl.swing | (uint32_t)ctl.scale << 24);
-        h = mix(h, eng.bank | (uint32_t)ctl.bank << 4 | (uint32_t)ui.bar << 8);
+        h = mix(h, eng.bank | (uint32_t)ctl.bank << 4 | (uint32_t)eng_synced() << 7 | (uint32_t)ui.bar << 8);
         if (ui.page == PG_EDIT) {
             const uint8_t *b = (const uint8_t *)&song;
             for (i = 0; i < sizeof song; i++)

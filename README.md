@@ -38,6 +38,7 @@ Four sonic worlds, each with its own sounds, its own patterns and its own charac
 - Chords under your left hand and a lead under your right, locked to the scale.
 - Live recording of your chord progressions and melodies.
 - Stereo recording on your computer over USB, with nothing to install.
+- Its notes in your DAW: every track sends MIDI over USB on its own channel, and UMBRAL follows the DAW's clock.
 - New patterns every time you press SEQ.
 - Eleven performance effects.
 - A step sequencer and a drum machine, for when you want to go deeper.
@@ -63,7 +64,16 @@ installs over UMBRAL in the same way.
 
 If the FM-1 does not start, hold OCT- while you switch it on: it waits for an update over USB.
 
-UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.39 is `FM-1_54033900`).
+UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.41 is `FM-1_54034100`).
+
+## MIDI over USB
+
+UMBRAL sends what it plays: channel 1 the bass, 2 the sequence, 3 the lead (your own hand too), 4 the chords, 10 the drums
+(General MIDI's notes: 36 kick, 38 snare, 39 clap, 42 and 46 hi-hats, 45 tom, 49 crash, 51 ride). A muted track sends
+nothing.
+
+It follows a MIDI clock with Start, Continue, Song Position and Stop, from 80 to 180 BPM, and the screen says SYNC before the
+tempo meanwhile. It sends no clock, and does not play notes it receives.
 
 ## Sounds
 

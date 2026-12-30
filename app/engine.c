@@ -586,12 +586,15 @@ COLD static float dr_hit(int d, uint32_t st, float dens, float made)
         made = (float)song.dr.v[d][st] * 0.01f * DR_FULL[d];
     return dens > dr_at(d) ? made * ((float)song.dr.lv[d] * 0.01f) : 0.0f;
 }
+#include "midi.h"
 COLD static void dr_ev(float at, int d, float a, uint32_t st, float hats, float tune)      /* (a: with its bit of chance already; hats: their length, or how far the toms have wandered) */
 {
     static const uint8_t T[4] = {45, 52, 57, 48};
     const float cut = ctl.p[L_DRUMS][P_CUT], vol = ctl.p[L_DRUMS][P_VOL];
     if (a <= 0.0f)
         return;
+    if (d != DR_SNARE && d != DR_CRASH)          /* (those two, from their events: they come from elsewhere too) */
+        mi_drum(d, a / DR_FULL[d]);
     if (nv && (d == DR_CH || d == DR_OH || d == DR_RIDE)) {       /* NOVA's: a shaker of two hands, an open one behind the kick */
         const float l = (0.4f + 1.2f * cut) * hats;
         if (d == DR_CH)
@@ -1256,12 +1259,15 @@ COLD static void sequence(void)                       /* this block's events */
         ev(0, E_HIT_OFF, 0, 0, 0, 0);
         ev(0, E_CHORD, -1.0f, 0, 0, 0);
     }
+    if (mi.run == 2)                             /* a computer's Start: from here, playing or not */
+        sq.running = 0;
     if (ctl.play != sq.running) {
         sq.running = ctl.play;
         sq.off_pv = 0.0f;
         if (sq.running) {
             sq.to_base = 0.0f;
-            sq.s = sq.seq_s = 0;
+            sq.s = sq.seq_s = mi.run == 2 ? mi.spp & 127u : 0;
+            mi.run = mi.run != 0;
             nv_age = 0;
             sq.brk = 0;
             sq.p = 0.0f;
@@ -1301,6 +1307,7 @@ COLD static void sequence(void)                       /* this block's events */
     }
     if (sq.running) {
         float len = 44100.0f * 15.0f / (float)ctl.bpm, sw = (float)ctl.swing * 0.01f * len, at;
+        sq.to_base += mi_pull(len);
         while ((at = sq.to_base + ((sq.s & 1u) ? sw : 0.0f)) < (float)BLK) {
             float b = sq.off_bass, q = sq.off_seq, l = sq.off_lead, o = sq.roll_at, h = sq.off_hit;
             step(at);
@@ -2483,6 +2490,7 @@ void eng_render(int32_t *lr, uint32_t n, float gain)
     if (n != BLK)
         return;
     sequence();
+    midi_notes();
     lfos();
     controls();
     for (c = 0; c < BLK / CHUNK; c++) {          /* the sidechain first: both halves read it */
@@ -2847,6 +2855,7 @@ void eng_render(int32_t *lr, uint32_t n, float gain)
 COLD void eng_silence(void)
 {
     ctl.play = 0;
+    mi.bank = NBANKS;                            /* (and what it had sent) */
     for (int i = 0; i < NSLOTS; i++)
         ctl.fx_on[i] = 0;
     sq.running = 0;

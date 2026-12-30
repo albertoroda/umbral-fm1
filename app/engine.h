@@ -130,6 +130,8 @@ void eng_init(void);
 void eng_defaults(void);                 /* ctl at rest */
 void eng_render(int32_t *lr, uint32_t n, float gain);    /* n = 256; gain full scale */
 void eng_silence(void);
+void eng_midi_in(uint32_t pkt);           /* a USB-MIDI packet: the clock, Start, Stop (the render's) */
+int eng_synced(void);                    /* a computer's clock sets the tempo now */
 void eng_note(int note, int vel);        /* the player's lead: vel 0 lets the note go (main loop) */
 void eng_new(int parts);                 /* other ones, in key, for PT_* (main loop); they come in at the next bar */
 int eng_back(void);                      /* the ones before; 0: there are none */
