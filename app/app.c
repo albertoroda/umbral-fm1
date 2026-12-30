@@ -1404,6 +1404,25 @@ static const char *count(char *t)                /* bars to the drop; in the las
         num((int32_t)((n + 3u) / 4u), t);
     return t;
 }
+/* the battery: three bars green, two yellow, one red, none a red outline; a bolt on green while a USB host powers it */
+static void battery(int32_t x)
+{
+    const int32_t b = plat_battery();
+    const uint16_t c = b > 2 ? FXRGB : b > 1 ? RGB(255, 214, 10) : RGB(255, 59, 48);
+    int32_t i;
+    if (b < 0)
+        return;
+    box(x, 8, 18, 11, c);
+    cv_rect(x + 18, 11, 2, 5, c);
+    if (b > 3) {
+        for (i = 0; i < 7; i++)
+            cv_rect(x + (i < 4 ? 10 - i : 14 - i), 10 + i, i == 3 ? 5 : 2, 1, C_BLACK);
+        return;
+    }
+    cv_rect(x + 1, 9, 16, 9, C_BLACK);
+    for (i = 0; i < b; i++)
+        cv_rect(x + 2 + 5 * i, 10, 4, 7, c);
+}
 static void s_head(void)                         /* 0..27: the name or a message; key and tempo */
 {
     char t[24], n[12];
@@ -1466,8 +1485,12 @@ static void s_head(void)                         /* 0..27: the name or a message
         cat(t, n);
         if (ui.page == PG_GLOBAL)                /* (both are below; what turns the styles is not) */
             copy20(t, "SELECT: STYLE");
-        if (eng.brk < 2 && (ui.page != PG_MIX || glo_held() || i < 0))
-            cv_text(236 - text_w(&FONT_XS, t), 6, &FONT_XS, t, C_GRAY);
+        if (eng.brk < 2 && (ui.page != PG_MIX || glo_held() || i < 0)) {
+            i = 236 - text_w(&FONT_XS, t);
+            cv_text(i, 6, &FONT_XS, t, C_GRAY);
+            if (ui.page == PG_MIX)
+                battery(i - 28);
+        }
     }
     if (eng.brk >= 2) {                          /* wherever the player is: when it comes */
         int32_t w = text_w(&FONT_B, count(t));
@@ -1905,7 +1928,7 @@ static uint32_t sig(int s)
     if (s == 0) {
         h = mix(mix(mix(h, ui.page | (uint32_t)ui.part << 4), ui.layer), ctl.sound[ui.layer]);
         h = mix(h, ui.inst | (uint32_t)glo_held() << 8 | (uint32_t)ui.sub << 9 | (uint32_t)hidden_mute(0) << 10 | (uint32_t)hidden_mute(1) << 11 | (uint32_t)(ctl.scene + 1) << 16 | (uint32_t)(eng_scene_waiting() + 1) << 24);
-        h = mix(h, eng.bank | (uint32_t)ui.bar << 4);
+        h = mix(h, eng.bank | (uint32_t)ui.bar << 4 | (uint32_t)plat_battery() << 8);
         if (ui.rec) {
             h = mix(h, ui.rec | (uint32_t)ui.rec_n << 2 | (uint32_t)eng.prog_at << 8 | (uint32_t)eng_new_waiting() << 16);
             for (i = 0; i < 4u; i++)
