@@ -134,6 +134,7 @@ static song_t song_next, hist[8] POOL;
 static uint8_t hist_bank[8];
 static uint32_t nhist, hist_n;                  /* written so far, and how many can still be gone back to */
 static volatile uint8_t song_new;
+static volatile uint32_t lands;                  /* songs that have come in while it plays: what the main loop was copying of it is read again */
 static volatile uint8_t loop_go;                 /* it is the player's chords: with it the song's eight bars start again */
 
 COLD void eng_keep(void)
@@ -184,6 +185,7 @@ COLD static void write_parts(song_t *s, int parts, int b)
 }
 COLD void eng_new(int parts)
 {
+    eng_idea(0);                                 /* (asked for since: this, and not that) */
     bank_busy = 1;
     plat_cpu2_sync();
     if (ctl.bank != bk) {                        /* the bank that is about to come in: it comes with it */
@@ -835,6 +837,7 @@ COLD static void step(float at)
         if (song_new && sq.brk < 2) {
             song = song_next;
             song_new = 0;
+            lands++;
             sq.seq_s = 0;
             if (loop_go) {
                 loop_go = 0;
@@ -1023,7 +1026,7 @@ COLD static void step(float at)
 
 /* ---- a bank comes in: at a bar line or with a drop; stopped, at once. The block before it the tracks go down, and the voices start
  * again from nothing, so nothing jumps; what rings in the room rings on */
-static int bank_go;                              /* 1: this block is the last of the old one */
+static int bank_go;                              /* 1: this block is the last of the old one; 2: an idea of the same */
 static struct { eng_ctl_t c; song_t s; int what; } undo POOL;    /* how it was before the last reset */
 COLD static void bank_panel(tones_t *p, int in)
 {
@@ -1102,6 +1105,84 @@ COLD void eng_bank_put(int b, const song_t *s, const tones_t *p)
         q = *p;
         bank_panel(&q, 1);
     }
+}
+
+/* ---- the ideas */
+static const idea_t *volatile idea_in;           /* the one that waits for its bar */
+const idea_t *eng_idea_waiting(void) { return idea_in; }
+COLD int eng_idea_get(idea_t *d, int b)
+{
+    uint32_t i, was;
+    if (b != bk)
+        return 0;
+    do {
+        was = lands;
+        plat_cpu2_sync();
+        for (i = 0; i < sizeof *d; i++)
+            ((uint8_t *)d)[i] = 0;
+        bank_panel(&d->tones, 0);
+        eng_verb_get(bk, d->verb);
+        d->song = song;
+        d->bank = (uint8_t)bk;
+        d->bpm = ctl.bpm;
+        d->swing = ctl.swing;
+        d->scale = ctl.scale;
+        d->key = ctl.key;
+        plat_cpu2_sync();
+    } while (lands != was);
+    return d->bank == b;
+}
+COLD void eng_idea(const idea_t *d)
+{
+    if (idea_in && ctl.bank == idea_in->bank)    /* (nor the style that it brought) */
+        ctl.bank = (uint8_t)bk;
+    idea_in = 0;
+    if (!d)
+        return;
+    bank_busy = 1;
+    plat_cpu2_sync();
+    if (d->bank == bk) {                         /* what that style had can be gone back to */
+        if (!song_new)
+            eng_keep();
+    } else {
+        hist_bank[nhist % 8u] = d->bank;
+        hist[nhist++ % 8u] = song_of[d->bank];
+        if (hist_n < 8u)
+            hist_n++;
+    }
+    ctl.bank = d->bank;
+    idea_in = d;
+    plat_cpu2_sync();
+    bank_busy = 0;
+}
+COLD static void idea_lands(const idea_t *d)
+{
+    const int b = d->bank;
+    if (b != bk) {
+        song_of[b] = d->song;
+        panel_of[b] = d->tones;
+        eng_verb_put(b, d->verb);
+        bank_lands(b);
+    } else {
+        song = d->song;
+        song_new = 0;
+        bank_panel((tones_t *)&d->tones, 1);     /* (that way it only reads it) */
+        eng_verb_put(b, d->verb);
+        sq.seq_s = 0;
+        sq.chord = -1;
+        undo.what = 0;
+    }
+    if (loop_go) {
+        loop_go = 0;
+        ctl.chord = -1;
+    }
+    if (!eng_synced())
+        ctl.bpm = d->bpm;
+    ctl.swing = d->swing;
+    ctl.scale = d->scale;
+    ctl.key = d->key;
+    if (!sq.brk)                                 /* from its first bar */
+        sq.s = 0;
 }
 
 /* UMBRAL's lead, four bars of a cell a beat that answer themselves, as a tune of eight */
@@ -1197,7 +1278,12 @@ COLD static void sequence(void)                       /* this block's events */
         rc_close();
         bank_go = 0;
         i = bk;
-        bank_lands(ctl.bank % NBANKS);
+        if (idea_in && idea_in->bank == ctl.bank)        /* (another style asked for since: that one, and no idea) */
+            idea_lands(idea_in);
+        else
+            bank_lands(ctl.bank % NBANKS);
+        idea_in = 0;
+        lands++;
         scene_follows(i);
     }
     while (nq_r != nq_w) {                       /* the player first: at once */
@@ -1232,6 +1318,7 @@ COLD static void sequence(void)                       /* this block's events */
     if (!sq.running && song_new) {
         song = song_next;
         song_new = 0;
+        lands++;
         if (loop_go) {
             loop_go = 0;
             ctl.chord = -1;
@@ -1334,8 +1421,8 @@ COLD static void sequence(void)                       /* this block's events */
         if (gpos >= 256.0f)
             gpos -= 256.0f;
     }
-    if (ctl.bank % NBANKS != bk && !bank_busy && (!sq.running || (sq.s % 16u == 0 && sq.to_base < (float)BLK && (sq.brk < 2 || sq.s >= sq.drop_at))))
-        bank_go = 1;
+    if ((ctl.bank % NBANKS != bk || idea_in) && !bank_busy && (!sq.running || (sq.s % 16u == 0 && sq.to_base < (float)BLK && (sq.brk < 2 || sq.s >= sq.drop_at))))
+        bank_go = ctl.bank % NBANKS != bk ? 1 : 2;
 }
 
 /* ------------------------------------------------------- the synths' half --- */
@@ -2410,7 +2497,7 @@ COLD static void controls(void)                       /* once a block: knobs, te
         now.lay[l] += (v * v * on - now.lay[l]) * 0.35f;
         if (desk_new)
             was.lay[l] = now.lay[l] = v * v * on;
-        else if (bank_go)                        /* the other bank comes in with the next block */
+        else if (bank_go == 1)                   /* the other bank comes in with the next block */
             now.lay[l] = 0.0f;
     }
     for (l = 0; l < NSUBS; l++) {
@@ -3016,6 +3103,7 @@ COLD void eng_defaults(void)
     int i;
     ctl.play = ctl.brk = 0;
     ctl.bank = eng.bank = 0;
+    idea_in = 0;
     bank_is(0);
     undo.what = 0;
     panel_as_new();

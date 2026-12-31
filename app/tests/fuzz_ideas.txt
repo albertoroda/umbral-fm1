@@ -1,0 +1,3169 @@
+# hands at random on the ideas: stored, brought, replaced, let go half way, with the style, NEW, the break, REC and the edits in between
+wait 60
+master 4096
+wav fuzz_ideas.wav
+tap PLAY
+wait 500
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SEQ
+wait 250
+key 12 down
+wait 200
+key 12 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 0 down
+wait 200
+key 0 up
+wait 10
+release SEQ
+wait 300
+press SEQ
+wait 20
+turn SELECT -1
+wait 250
+key 0 down
+wait 900
+key 0 up
+wait 10
+release SEQ
+wait 2000
+press SAVE
+wait 10
+key 9 down
+wait 200
+key 9 up
+wait 10
+release SAVE
+wait 2000
+tap PLAY
+wait 50
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 9 down
+wait 200
+key 9 up
+wait 10
+key 7 down
+wait 900
+release SAVE
+wait 20
+key 7 up
+press SEQ
+wait 20
+turn SELECT 1
+release SEQ
+wait 2000
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 10
+key 0 down
+wait 900
+release SAVE
+wait 20
+key 0 up
+press SAVE
+wait 20
+turn SELECT 1
+release SAVE
+wait 2000
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 9 down
+wait 20
+key 9 up
+wait 10
+release SEQ
+wait 2000
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SEQ
+wait 60
+key 7 down
+wait 20
+key 7 up
+wait 10
+release SEQ
+wait 2000
+press REC
+wait 300
+release REC
+wait 100
+press SAVE
+wait 10
+key 12 down
+wait 900
+key 12 up
+wait 40
+release SAVE
+wait 20
+press REC
+wait 300
+release REC
+wait 100
+press SAVE
+wait 250
+key 12 down
+wait 20
+key 12 up
+wait 10
+release SAVE
+wait 2000
+tap PLAY
+wait 50
+tap SEQ
+wait 800
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 20
+turn SELECT 1
+wait 10
+key 7 down
+wait 900
+key 7 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 0 down
+wait 60
+release SEQ
+wait 20
+key 0 up
+press SEQ
+wait 20
+turn SELECT -1
+key 7 down
+wait 60
+key 7 up
+wait 40
+release SEQ
+wait 300
+tap SEQ
+wait 800
+tap SEQ
+wait 20
+tap SAVE
+wait 100
+press REC
+wait 900
+release REC
+wait 100
+press SAVE
+wait 20
+turn SELECT -1
+wait 250
+key 7 down
+wait 900
+key 7 up
+wait 10
+release SAVE
+wait 20
+press SAVE
+wait 60
+key 2 down
+wait 60
+release SAVE
+wait 20
+key 2 up
+press SAVE
+key 7 down
+wait 20
+key 7 up
+wait 40
+release SAVE
+wait 2000
+press SAVE
+wait 250
+key 4 down
+wait 60
+key 4 up
+wait 10
+key 6 down
+wait 20
+key 6 up
+wait 40
+release SAVE
+wait 2000
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+tap SEQ
+wait 800
+press REC
+wait 300
+release REC
+wait 100
+press SAVE
+wait 10
+key 9 down
+wait 200
+release SAVE
+wait 20
+key 9 up
+press SAVE
+wait 20
+turn SELECT -1
+key 11 down
+wait 20
+key 11 up
+wait 10
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 0 down
+wait 200
+release SAVE
+wait 20
+key 0 up
+press SAVE
+release SAVE
+wait 300
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 9 down
+wait 200
+key 9 up
+wait 40
+release SEQ
+wait 300
+tap SEQ
+wait 800
+tap SAVE
+wait 100
+press SEQ
+wait 250
+key 9 down
+wait 60
+key 9 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 40
+release SEQ
+wait 2000
+press SAVE
+wait 60
+key 2 down
+wait 900
+key 2 up
+wait 10
+key 2 down
+wait 20
+key 2 up
+wait 10
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 0 down
+wait 900
+key 0 up
+wait 40
+release SAVE
+wait 300
+press SEQ
+wait 10
+key 7 down
+wait 60
+key 7 up
+wait 10
+key 0 down
+wait 20
+key 0 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SEQ
+wait 10
+key 11 down
+wait 60
+key 11 up
+wait 40
+release SEQ
+wait 300
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+tap SEQ
+wait 800
+press SAVE
+wait 250
+key 12 down
+wait 60
+key 12 up
+wait 40
+key 6 down
+wait 900
+key 6 up
+wait 40
+release SAVE
+wait 300
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 2 down
+wait 900
+key 2 up
+wait 40
+release SAVE
+wait 20
+press SEQ
+wait 60
+key 4 down
+wait 200
+release SEQ
+wait 20
+key 4 up
+press SEQ
+wait 20
+turn SELECT 1
+release SEQ
+wait 2000
+press SEQ
+wait 250
+key 0 down
+wait 20
+key 0 up
+wait 10
+key 11 down
+wait 200
+key 11 up
+wait 40
+release SEQ
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SAVE
+wait 250
+key 4 down
+wait 200
+key 4 up
+wait 40
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+reboot
+wait 200
+press SEQ
+wait 10
+key 2 down
+wait 60
+key 2 up
+wait 10
+release SEQ
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 9 down
+wait 200
+key 9 up
+wait 10
+release SEQ
+wait 300
+press SAVE
+wait 20
+turn SELECT 1
+wait 10
+key 9 down
+wait 60
+key 9 up
+wait 40
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT 1
+wait 20
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT 1
+wait 250
+key 9 down
+wait 900
+key 9 up
+wait 10
+release SEQ
+wait 300
+press SAVE
+wait 20
+turn SELECT 1
+wait 250
+key 11 down
+wait 60
+key 11 up
+wait 40
+release SAVE
+wait 300
+tap SEQ
+wait 800
+press REC
+wait 900
+release REC
+wait 100
+press REC
+wait 300
+release REC
+wait 100
+tap SEQ
+wait 20
+tap SEQ
+wait 800
+press SAVE
+wait 10
+key 12 down
+wait 900
+key 12 up
+wait 40
+release SAVE
+wait 2000
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+tap SEQ
+wait 800
+press SAVE
+wait 60
+key 4 down
+wait 200
+release SAVE
+wait 20
+key 4 up
+press SEQ
+wait 20
+turn SELECT 1
+key 4 down
+wait 200
+key 4 up
+wait 10
+release SEQ
+wait 2000
+press SAVE
+wait 10
+key 0 down
+wait 900
+key 0 up
+wait 10
+key 0 down
+wait 200
+key 0 up
+wait 40
+release SAVE
+wait 300
+press SEQ
+wait 60
+key 6 down
+wait 900
+key 6 up
+wait 10
+release SEQ
+wait 2000
+press REC
+wait 900
+release REC
+wait 100
+tap SEQ
+wait 800
+press SEQ
+wait 60
+key 11 down
+wait 200
+release SEQ
+wait 20
+key 11 up
+press SAVE
+release SAVE
+wait 20
+tap PLAY
+wait 50
+press SAVE
+wait 20
+turn SELECT -1
+wait 250
+key 12 down
+wait 200
+release SAVE
+wait 20
+key 12 up
+press SAVE
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 12 down
+wait 20
+key 12 up
+wait 40
+key 12 down
+wait 20
+key 12 up
+wait 40
+release SAVE
+wait 300
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SAVE
+wait 60
+key 7 down
+wait 20
+key 7 up
+wait 40
+release SAVE
+wait 300
+press SAVE
+wait 20
+turn SELECT 1
+wait 250
+key 4 down
+wait 200
+key 4 up
+wait 10
+key 6 down
+wait 60
+release SAVE
+wait 20
+key 6 up
+press SEQ
+release SEQ
+wait 2000
+press SEQ
+wait 250
+key 0 down
+wait 20
+key 0 up
+wait 40
+release SEQ
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+tap SEQ
+wait 800
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+tap SEQ
+wait 20
+tap PLAY
+wait 50
+tap SAVE
+wait 100
+tap SEQ
+wait 800
+press SEQ
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 10
+release SEQ
+wait 20
+tap SEQ
+wait 800
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT 1
+wait 10
+key 7 down
+wait 60
+key 7 up
+wait 10
+release SEQ
+wait 20
+tap SAVE
+wait 100
+press REC
+wait 900
+release REC
+wait 100
+press SAVE
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 40
+release SAVE
+wait 300
+tap SEQ
+wait 800
+press SAVE
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 40
+release SAVE
+wait 20
+tap SEQ
+wait 20
+press SEQ
+wait 250
+key 2 down
+wait 900
+key 2 up
+wait 40
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT -1
+wait 20
+tap HOME
+wait 20
+press SEQ
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 40
+release SEQ
+wait 2000
+press SAVE
+wait 250
+key 9 down
+wait 200
+key 9 up
+wait 10
+release SAVE
+wait 300
+press SEQ
+wait 60
+key 0 down
+wait 200
+key 0 up
+wait 10
+release SEQ
+wait 20
+press SEQ
+wait 20
+turn SELECT 1
+wait 250
+key 7 down
+wait 60
+key 7 up
+wait 40
+key 12 down
+wait 20
+release SEQ
+wait 20
+key 12 up
+press SAVE
+wait 20
+turn SELECT -1
+release SAVE
+wait 20
+press SEQ
+wait 250
+key 2 down
+wait 60
+release SEQ
+wait 20
+key 2 up
+press SAVE
+release SAVE
+wait 2000
+press SAVE
+wait 250
+key 11 down
+wait 60
+key 11 up
+wait 10
+release SAVE
+wait 2000
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap SEQ
+wait 800
+press SAVE
+wait 20
+turn SELECT 1
+wait 60
+key 7 down
+wait 900
+key 7 up
+wait 40
+release SAVE
+wait 20
+tap SAVE
+wait 100
+tap SEQ
+wait 20
+press SAVE
+wait 250
+key 7 down
+wait 200
+key 7 up
+wait 10
+key 2 down
+wait 200
+key 2 up
+wait 10
+release SAVE
+wait 2000
+press SAVE
+wait 10
+key 4 down
+wait 900
+key 4 up
+wait 10
+key 12 down
+wait 200
+key 12 up
+wait 40
+release SAVE
+wait 300
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 10
+key 11 down
+wait 200
+key 11 up
+wait 40
+release SAVE
+wait 20
+tap PLAY
+wait 1200
+press SEQ
+wait 250
+key 2 down
+wait 60
+key 2 up
+wait 40
+release SEQ
+wait 2000
+press SEQ
+wait 20
+turn SELECT 1
+wait 250
+key 6 down
+wait 60
+key 6 up
+wait 10
+release SEQ
+wait 2000
+press SAVE
+wait 10
+key 6 down
+wait 200
+release SAVE
+wait 20
+key 6 up
+press SAVE
+release SAVE
+wait 2000
+press SEQ
+wait 10
+key 0 down
+wait 900
+release SEQ
+wait 20
+key 0 up
+press SAVE
+wait 20
+turn SELECT -1
+release SAVE
+wait 2000
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 12 down
+wait 900
+key 12 up
+wait 40
+release SAVE
+wait 300
+press REC
+wait 300
+release REC
+wait 100
+tap PLAY
+wait 1200
+press SEQ
+wait 60
+key 6 down
+wait 900
+key 6 up
+wait 10
+release SEQ
+wait 300
+tap SEQ
+wait 800
+tap SEQ
+wait 20
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press REC
+wait 900
+release REC
+wait 100
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 6 down
+wait 20
+key 6 up
+wait 10
+release SEQ
+wait 2000
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 20
+turn SELECT -1
+wait 250
+key 12 down
+wait 200
+key 12 up
+wait 10
+release SAVE
+wait 20
+press SEQ
+wait 20
+turn SELECT 1
+wait 250
+key 4 down
+wait 900
+key 4 up
+wait 10
+release SEQ
+wait 300
+reboot
+wait 200
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap PLAY
+wait 50
+press SEQ
+wait 60
+key 4 down
+wait 200
+key 4 up
+wait 40
+release SEQ
+wait 20
+press SAVE
+wait 250
+key 12 down
+wait 60
+key 12 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 11 down
+wait 20
+release SAVE
+wait 20
+key 11 up
+press SEQ
+release SEQ
+wait 20
+press SEQ
+wait 60
+key 2 down
+wait 900
+key 2 up
+wait 40
+release SEQ
+wait 2000
+tap PLAY
+wait 50
+press SAVE
+wait 250
+key 0 down
+wait 20
+key 0 up
+wait 40
+release SAVE
+wait 300
+tap GLO
+wait 40
+turn SELECT 1
+wait 400
+tap HOME
+wait 20
+press SAVE
+wait 250
+key 2 down
+wait 60
+key 2 up
+wait 40
+key 0 down
+wait 900
+key 0 up
+wait 10
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 7 down
+wait 200
+release SAVE
+wait 20
+key 7 up
+press SEQ
+release SEQ
+wait 300
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press REC
+wait 900
+release REC
+wait 100
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+tap SAVE
+wait 100
+press SAVE
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 10
+release SAVE
+wait 20
+tap SAVE
+wait 100
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SAVE
+wait 10
+key 11 down
+wait 900
+key 11 up
+wait 40
+release SAVE
+wait 20
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SAVE
+wait 250
+key 12 down
+wait 900
+key 12 up
+wait 10
+key 12 down
+wait 200
+key 12 up
+wait 10
+release SAVE
+wait 2000
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 11 down
+wait 20
+key 11 up
+wait 40
+release SAVE
+wait 300
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SEQ
+wait 60
+key 0 down
+wait 900
+key 0 up
+wait 40
+release SEQ
+wait 2000
+press SEQ
+wait 20
+turn SELECT -1
+wait 250
+key 7 down
+wait 60
+release SEQ
+wait 20
+key 7 up
+press SAVE
+wait 20
+turn SELECT -1
+key 2 down
+wait 900
+key 2 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 10
+key 4 down
+wait 60
+key 4 up
+wait 10
+key 2 down
+wait 20
+key 2 up
+wait 40
+release SEQ
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 10
+key 9 down
+wait 20
+key 9 up
+wait 10
+release SEQ
+wait 300
+reboot
+wait 200
+press SEQ
+wait 250
+key 6 down
+wait 20
+key 6 up
+wait 10
+release SEQ
+wait 300
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 0 down
+wait 900
+key 0 up
+wait 40
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 20
+tap HOME
+wait 20
+press SAVE
+wait 250
+key 12 down
+wait 900
+release SAVE
+wait 20
+key 12 up
+press SAVE
+wait 20
+turn SELECT 1
+release SAVE
+wait 2000
+press SAVE
+wait 10
+key 11 down
+wait 20
+key 11 up
+wait 10
+release SAVE
+wait 20
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SAVE
+wait 60
+key 6 down
+wait 900
+key 6 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 7 down
+wait 20
+key 7 up
+wait 10
+release SAVE
+wait 20
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SEQ
+wait 20
+turn SELECT 1
+wait 10
+key 4 down
+wait 20
+key 4 up
+wait 40
+release SEQ
+wait 20
+press SEQ
+wait 250
+key 9 down
+wait 60
+key 9 up
+wait 40
+key 0 down
+wait 20
+key 0 up
+wait 40
+release SEQ
+wait 20
+press SEQ
+wait 10
+key 4 down
+wait 900
+key 4 up
+wait 40
+release SEQ
+wait 2000
+press SAVE
+wait 60
+key 4 down
+wait 900
+key 4 up
+wait 40
+release SAVE
+wait 300
+tap SEQ
+wait 20
+tap SEQ
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 7 down
+wait 60
+key 7 up
+wait 10
+key 12 down
+wait 200
+key 12 up
+wait 40
+release SEQ
+wait 20
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 10
+key 12 down
+wait 20
+key 12 up
+wait 40
+release SAVE
+wait 2000
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+tap SEQ
+wait 800
+tap GLO
+wait 40
+turn SELECT 2
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 10
+key 9 down
+wait 200
+key 9 up
+wait 40
+release SEQ
+wait 300
+tap SEQ
+wait 20
+press SAVE
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 40
+key 9 down
+wait 200
+key 9 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 0 down
+wait 200
+release SAVE
+wait 20
+key 0 up
+press SEQ
+release SEQ
+wait 20
+tap SEQ
+wait 800
+tap GLO
+wait 40
+turn SELECT 2
+wait 400
+tap HOME
+wait 20
+press SAVE
+wait 20
+turn SELECT 1
+wait 250
+key 11 down
+wait 20
+key 11 up
+wait 10
+release SAVE
+wait 300
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 11 down
+wait 200
+key 11 up
+wait 40
+release SAVE
+wait 300
+reboot
+wait 200
+press SAVE
+wait 250
+key 2 down
+wait 20
+key 2 up
+wait 10
+release SAVE
+wait 300
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 4 down
+wait 20
+release SAVE
+wait 20
+key 4 up
+press SAVE
+release SAVE
+wait 300
+press SEQ
+wait 20
+turn SELECT 1
+wait 60
+key 2 down
+wait 20
+key 2 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 10
+key 7 down
+wait 60
+key 7 up
+wait 40
+release SEQ
+wait 300
+tap PLAY
+wait 1200
+tap PLAY
+wait 1200
+press SAVE
+wait 250
+key 4 down
+wait 200
+key 4 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 20
+turn SELECT 1
+wait 250
+key 0 down
+wait 60
+key 0 up
+wait 40
+release SEQ
+wait 2000
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SAVE
+wait 250
+key 9 down
+wait 200
+key 9 up
+wait 10
+release SAVE
+wait 2000
+tap GLO
+wait 40
+turn SELECT -1
+wait 20
+tap HOME
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 20
+tap HOME
+wait 20
+tap PLAY
+wait 1200
+press SAVE
+wait 250
+key 4 down
+wait 60
+key 4 up
+wait 40
+key 6 down
+wait 200
+key 6 up
+wait 10
+release SAVE
+wait 2000
+press SAVE
+wait 60
+key 2 down
+wait 900
+release SAVE
+wait 20
+key 2 up
+press SAVE
+release SAVE
+wait 2000
+tap GLO
+wait 40
+turn SELECT 1
+wait 20
+tap HOME
+wait 20
+tap GLO
+wait 40
+turn SELECT 1
+wait 20
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 4 down
+wait 900
+key 4 up
+wait 10
+key 2 down
+wait 20
+key 2 up
+wait 10
+release SEQ
+wait 20
+press SAVE
+wait 60
+key 9 down
+wait 200
+key 9 up
+wait 10
+release SAVE
+wait 20
+reboot
+wait 200
+press SEQ
+wait 60
+key 6 down
+wait 200
+release SEQ
+wait 20
+key 6 up
+press SEQ
+wait 20
+turn SELECT 1
+key 12 down
+wait 60
+key 12 up
+wait 40
+release SEQ
+wait 2000
+press SEQ
+wait 250
+key 4 down
+wait 20
+release SEQ
+wait 20
+key 4 up
+press SEQ
+wait 20
+turn SELECT -1
+key 7 down
+wait 900
+key 7 up
+wait 10
+release SEQ
+wait 2000
+tap PLAY
+wait 50
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SEQ
+wait 10
+key 6 down
+wait 60
+release SEQ
+wait 20
+key 6 up
+press SAVE
+key 4 down
+wait 20
+key 4 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 20
+turn SELECT 1
+wait 250
+key 11 down
+wait 200
+key 11 up
+wait 10
+release SAVE
+wait 300
+tap SEQ
+wait 20
+press SAVE
+wait 250
+key 7 down
+wait 900
+key 7 up
+wait 10
+release SAVE
+wait 2000
+press SAVE
+wait 60
+key 6 down
+wait 900
+release SAVE
+wait 20
+key 6 up
+press SEQ
+key 2 down
+wait 200
+key 2 up
+wait 40
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT 2
+wait 2200
+tap HOME
+wait 20
+press SAVE
+wait 250
+key 9 down
+wait 60
+key 9 up
+wait 10
+key 7 down
+wait 900
+key 7 up
+wait 10
+release SAVE
+wait 20
+press SEQ
+wait 10
+key 11 down
+wait 200
+key 11 up
+wait 10
+release SEQ
+wait 20
+press SAVE
+wait 20
+turn SELECT -1
+wait 250
+key 7 down
+wait 60
+key 7 up
+wait 10
+release SAVE
+wait 300
+tap SEQ
+wait 20
+tap SEQ
+wait 20
+tap SEQ
+wait 800
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SAVE
+wait 250
+key 4 down
+wait 20
+key 4 up
+wait 40
+key 9 down
+wait 60
+key 9 up
+wait 10
+release SAVE
+wait 20
+tap SAVE
+wait 100
+press SAVE
+wait 10
+key 9 down
+wait 900
+key 9 up
+wait 40
+key 4 down
+wait 20
+key 4 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 250
+key 6 down
+wait 200
+key 6 up
+wait 10
+key 7 down
+wait 200
+key 7 up
+wait 10
+release SAVE
+wait 20
+tap SAVE
+wait 100
+press REC
+wait 900
+release REC
+wait 100
+press SEQ
+wait 10
+key 11 down
+wait 900
+key 11 up
+wait 40
+release SEQ
+wait 20
+press SEQ
+wait 10
+key 0 down
+wait 200
+key 0 up
+wait 40
+release SEQ
+wait 2000
+press SEQ
+wait 20
+turn SELECT 1
+wait 250
+key 0 down
+wait 60
+key 0 up
+wait 40
+key 2 down
+wait 900
+key 2 up
+wait 10
+release SEQ
+wait 300
+tap PLAY
+wait 1200
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 10
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT 2
+wait 20
+tap HOME
+wait 20
+tap PLAY
+wait 50
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 40
+release SAVE
+wait 2000
+press SAVE
+wait 250
+key 6 down
+wait 20
+release SAVE
+wait 20
+key 6 up
+press SAVE
+key 12 down
+wait 900
+key 12 up
+wait 40
+release SAVE
+wait 20
+press SEQ
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 10
+release SEQ
+wait 20
+press SEQ
+wait 10
+key 7 down
+wait 60
+key 7 up
+wait 40
+key 9 down
+wait 60
+key 9 up
+wait 40
+release SEQ
+wait 2000
+tap PLAY
+wait 50
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+press SAVE
+wait 20
+turn SELECT 1
+wait 10
+key 6 down
+wait 200
+key 6 up
+wait 40
+key 2 down
+wait 20
+key 2 up
+wait 10
+release SAVE
+wait 20
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press SAVE
+wait 20
+turn SELECT 1
+wait 60
+key 11 down
+wait 200
+key 11 up
+wait 10
+key 2 down
+wait 200
+key 2 up
+wait 40
+release SAVE
+wait 20
+press SEQ
+wait 10
+key 7 down
+wait 900
+key 7 up
+wait 10
+release SEQ
+wait 2000
+press SAVE
+wait 10
+key 7 down
+wait 20
+key 7 up
+wait 40
+release SAVE
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 4 down
+wait 200
+key 4 up
+wait 10
+key 9 down
+wait 200
+key 9 up
+wait 40
+release SEQ
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 250
+key 11 down
+wait 60
+release SEQ
+wait 20
+key 11 up
+press SAVE
+wait 20
+turn SELECT 1
+release SAVE
+wait 300
+press SAVE
+wait 60
+key 9 down
+wait 20
+key 9 up
+wait 40
+release SAVE
+wait 2000
+press SAVE
+wait 20
+turn SELECT 1
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 10
+key 12 down
+wait 900
+key 12 up
+wait 40
+release SAVE
+wait 20
+press REC
+wait 300
+release REC
+wait 100
+tap SEQ
+wait 800
+press SEQ
+wait 10
+key 4 down
+wait 200
+key 4 up
+wait 40
+release SEQ
+wait 20
+press SEQ
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 10
+release SEQ
+wait 20
+tap GLO
+wait 40
+turn SELECT 1
+wait 20
+tap HOME
+wait 20
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+press REC
+wait 900
+release REC
+wait 100
+press SEQ
+wait 10
+key 4 down
+wait 60
+key 4 up
+wait 40
+release SEQ
+wait 20
+tap GLO
+wait 40
+turn SELECT 2
+wait 400
+tap HOME
+wait 20
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 40
+key 12 down
+wait 20
+key 12 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 10
+key 9 down
+wait 60
+key 9 up
+wait 40
+release SAVE
+wait 300
+press SAVE
+wait 10
+key 11 down
+wait 200
+key 11 up
+wait 10
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT 1
+wait 20
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 250
+key 6 down
+wait 900
+key 6 up
+wait 40
+release SEQ
+wait 300
+press SAVE
+wait 250
+key 2 down
+wait 60
+key 2 up
+wait 10
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+reboot
+wait 200
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+tap SAVE
+wait 100
+tap SEQ
+wait 800
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+press SEQ
+wait 250
+key 4 down
+wait 20
+key 4 up
+wait 10
+release SEQ
+wait 20
+press SEQ
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 10
+release SEQ
+wait 20
+press SAVE
+wait 20
+turn SELECT 1
+wait 60
+key 6 down
+wait 60
+key 6 up
+wait 40
+key 4 down
+wait 900
+key 4 up
+wait 10
+release SAVE
+wait 300
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 12 down
+wait 60
+release SAVE
+wait 20
+key 12 up
+press SAVE
+key 0 down
+wait 900
+key 0 up
+wait 10
+release SAVE
+wait 2000
+tap GLO
+wait 40
+turn SELECT 1
+wait 400
+tap HOME
+wait 20
+press SEQ
+wait 10
+key 0 down
+wait 60
+key 0 up
+wait 40
+key 0 down
+wait 20
+key 0 up
+wait 10
+release SEQ
+wait 20
+press SEQ
+wait 250
+key 6 down
+wait 20
+key 6 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+press SAVE
+wait 60
+key 2 down
+wait 900
+key 2 up
+wait 40
+release SAVE
+wait 20
+press SAVE
+wait 20
+turn SELECT 1
+wait 60
+key 11 down
+wait 900
+key 11 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 250
+key 7 down
+wait 200
+key 7 up
+wait 10
+release SEQ
+wait 300
+tap PLAY
+wait 50
+press SEQ
+wait 10
+key 6 down
+wait 20
+key 6 up
+wait 10
+release SEQ
+wait 2000
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+press SAVE
+wait 60
+key 11 down
+wait 900
+key 11 up
+wait 40
+release SAVE
+wait 300
+press REC
+wait 900
+release REC
+wait 100
+tap GLO
+wait 40
+turn SELECT 1
+wait 400
+tap HOME
+wait 20
+tap GLO
+wait 40
+turn SELECT 1
+wait 400
+tap HOME
+wait 20
+tap SEQ
+wait 800
+press SEQ
+wait 250
+key 4 down
+wait 20
+release SEQ
+wait 20
+key 4 up
+press SAVE
+release SAVE
+wait 20
+tap SEQ
+wait 20
+reboot
+wait 200
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 60
+key 4 down
+wait 200
+key 4 up
+wait 10
+release SEQ
+wait 20
+tap PLAY
+wait 1200
+press REC
+wait 300
+release REC
+wait 100
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 7 down
+wait 200
+key 7 up
+wait 10
+key 2 down
+wait 200
+key 2 up
+wait 10
+release SAVE
+wait 2000
+tap PLAY
+wait 50
+tap PLAY
+wait 1200
+press SEQ
+wait 60
+key 6 down
+wait 60
+release SEQ
+wait 20
+key 6 up
+press SAVE
+wait 20
+turn SELECT 1
+release SAVE
+wait 20
+tap PLAY
+wait 50
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SEQ
+wait 250
+key 0 down
+wait 200
+key 0 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 10
+key 12 down
+wait 20
+key 12 up
+wait 40
+key 6 down
+wait 900
+key 6 up
+wait 40
+release SEQ
+wait 20
+press SAVE
+wait 250
+key 2 down
+wait 200
+key 2 up
+wait 40
+release SAVE
+wait 300
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 7 down
+wait 20
+key 7 up
+wait 10
+key 9 down
+wait 20
+key 9 up
+wait 10
+release SAVE
+wait 2000
+press SAVE
+wait 250
+key 2 down
+wait 900
+key 2 up
+wait 40
+release SAVE
+wait 300
+press SAVE
+wait 250
+key 9 down
+wait 20
+key 9 up
+wait 10
+release SAVE
+wait 300
+press SAVE
+wait 250
+key 9 down
+wait 900
+key 9 up
+wait 10
+release SAVE
+wait 20
+press SEQ
+wait 250
+key 7 down
+wait 60
+key 7 up
+wait 10
+release SEQ
+wait 300
+press SEQ
+wait 250
+key 12 down
+wait 20
+key 12 up
+wait 40
+release SEQ
+wait 300
+press SEQ
+wait 10
+key 6 down
+wait 20
+key 6 up
+wait 40
+release SEQ
+wait 300
+press SEQ
+wait 10
+key 11 down
+wait 900
+key 11 up
+wait 10
+release SEQ
+wait 300
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SEQ
+wait 20
+turn SELECT -1
+wait 60
+key 7 down
+wait 20
+key 7 up
+wait 10
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT 1
+wait 60
+key 12 down
+wait 900
+key 12 up
+wait 40
+key 4 down
+wait 900
+release SEQ
+wait 20
+key 4 up
+press SEQ
+wait 20
+turn SELECT -1
+release SEQ
+wait 300
+tap SEQ
+wait 800
+reboot
+wait 200
+press SAVE
+wait 10
+key 0 down
+wait 900
+release SAVE
+wait 20
+key 0 up
+press SAVE
+key 0 down
+wait 900
+key 0 up
+wait 40
+release SAVE
+wait 300
+press SEQ
+wait 10
+key 7 down
+wait 900
+key 7 up
+wait 10
+key 6 down
+wait 900
+key 6 up
+wait 40
+release SEQ
+wait 20
+tap PLAY
+wait 1200
+press SAVE
+wait 250
+key 0 down
+wait 20
+key 0 up
+wait 10
+key 9 down
+wait 900
+release SAVE
+wait 20
+key 9 up
+press SEQ
+release SEQ
+wait 20
+tap GLO
+wait 40
+turn SELECT 2
+wait 400
+tap HOME
+wait 20
+press SAVE
+wait 250
+key 12 down
+wait 200
+key 12 up
+wait 40
+release SAVE
+wait 2000
+press SAVE
+wait 60
+key 12 down
+wait 900
+key 12 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SAVE
+wait 250
+key 11 down
+wait 60
+key 11 up
+wait 40
+release SAVE
+wait 300
+press SEQ
+wait 60
+key 11 down
+wait 20
+key 11 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 250
+key 6 down
+wait 900
+key 6 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 60
+key 12 down
+wait 900
+release SEQ
+wait 20
+key 12 up
+press SAVE
+release SAVE
+wait 20
+tap SEQ
+wait 800
+press SEQ
+wait 250
+key 12 down
+wait 200
+key 12 up
+wait 40
+key 11 down
+wait 900
+key 11 up
+wait 10
+release SEQ
+wait 20
+tap SEQ
+wait 20
+press SEQ
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 10
+key 11 down
+wait 900
+key 11 up
+wait 10
+release SEQ
+wait 2000
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 60
+key 0 down
+wait 900
+key 0 up
+wait 10
+release SAVE
+wait 2000
+press SAVE
+wait 60
+key 6 down
+wait 20
+key 6 up
+wait 10
+release SAVE
+wait 300
+press REC
+wait 900
+release REC
+wait 100
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap SEQ
+wait 800
+press REC
+wait 900
+release REC
+wait 100
+press SAVE
+wait 20
+turn SELECT -1
+wait 60
+key 6 down
+wait 900
+key 6 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 10
+key 6 down
+wait 20
+key 6 up
+wait 40
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT 1
+wait 2200
+tap HOME
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 10
+key 11 down
+wait 200
+key 11 up
+wait 40
+key 0 down
+wait 200
+key 0 up
+wait 40
+release SEQ
+wait 20
+press SEQ
+wait 10
+key 2 down
+wait 20
+key 2 up
+wait 10
+key 4 down
+wait 60
+key 4 up
+wait 40
+release SEQ
+wait 20
+press SAVE
+wait 60
+key 7 down
+wait 900
+key 7 up
+wait 10
+key 0 down
+wait 200
+key 0 up
+wait 10
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+tap PLAY
+wait 50
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SEQ
+wait 250
+key 9 down
+wait 200
+key 9 up
+wait 40
+key 0 down
+wait 20
+key 0 up
+wait 40
+release SEQ
+wait 2000
+tap SEQ
+wait 20
+press SEQ
+wait 10
+key 4 down
+wait 60
+key 4 up
+wait 10
+key 2 down
+wait 200
+key 2 up
+wait 40
+release SEQ
+wait 2000
+press SEQ
+wait 20
+turn SELECT 1
+wait 60
+key 9 down
+wait 60
+release SEQ
+wait 20
+key 9 up
+press SAVE
+key 6 down
+wait 20
+key 6 up
+wait 10
+release SAVE
+wait 300
+press SEQ
+wait 250
+key 11 down
+wait 20
+key 11 up
+wait 40
+release SEQ
+wait 300
+press SAVE
+wait 20
+turn SELECT 1
+wait 60
+key 11 down
+wait 200
+key 11 up
+wait 10
+key 11 down
+wait 20
+key 11 up
+wait 10
+release SAVE
+wait 2000
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+tap SEQ
+wait 20
+press SAVE
+wait 20
+turn SELECT -1
+wait 250
+key 0 down
+wait 200
+release SAVE
+wait 20
+key 0 up
+press SEQ
+release SEQ
+wait 300
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 2 down
+wait 60
+key 2 up
+wait 10
+release SAVE
+wait 20
+tap GLO
+wait 40
+turn SELECT 2
+wait 20
+tap HOME
+wait 20
+press REC
+wait 300
+release REC
+wait 100
+press SEQ
+wait 10
+key 0 down
+wait 20
+key 0 up
+wait 40
+release SEQ
+wait 2000
+press SEQ
+wait 40
+tap OCT-
+wait 40
+release SEQ
+wait 40
+press SAVE
+wait 10
+key 0 down
+wait 20
+key 0 up
+wait 40
+release SAVE
+wait 2000
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+press SAVE
+wait 250
+key 12 down
+wait 200
+release SAVE
+wait 20
+key 12 up
+press SAVE
+release SAVE
+wait 300
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap PLAY
+wait 50
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+reboot
+wait 200
+tap SEQ
+wait 800
+press SEQ
+wait 20
+turn SELECT 1
+wait 10
+key 4 down
+wait 60
+key 4 up
+wait 10
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT 2
+wait 20
+tap HOME
+wait 20
+tap PLAY
+wait 50
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+tap GLO
+wait 40
+turn SELECT 1
+wait 20
+tap HOME
+wait 20
+press SEQ
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 10
+key 12 down
+wait 900
+key 12 up
+wait 10
+release SEQ
+wait 20
+press SAVE
+wait 10
+key 4 down
+wait 60
+key 4 up
+wait 10
+key 4 down
+wait 20
+key 4 up
+wait 40
+release SAVE
+wait 2000
+tap REC
+wait 60
+key 2 down
+wait 200
+key 2 up
+wait 100
+tap REC
+wait 60
+press SAVE
+wait 250
+key 4 down
+wait 200
+key 4 up
+wait 10
+release SAVE
+wait 20
+tap PLAY
+wait 50
+press SEQ
+wait 250
+key 7 down
+wait 20
+key 7 up
+wait 10
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT -1
+wait 20
+tap HOME
+wait 20
+press SAVE
+wait 20
+turn SELECT 1
+wait 250
+key 0 down
+wait 200
+key 0 up
+wait 40
+key 12 down
+wait 200
+release SAVE
+wait 20
+key 12 up
+press SAVE
+wait 20
+turn SELECT 1
+release SAVE
+wait 20
+press SEQ
+wait 250
+key 11 down
+wait 20
+key 11 up
+wait 10
+release SEQ
+wait 300
+press SEQ
+wait 20
+turn SELECT 1
+wait 60
+key 2 down
+wait 20
+release SEQ
+wait 20
+key 2 up
+press SEQ
+release SEQ
+wait 2000
+tap GLO
+wait 40
+turn SELECT -1
+wait 400
+tap HOME
+wait 20
+press SAVE
+wait 20
+turn SELECT -1
+wait 10
+key 9 down
+wait 60
+key 9 up
+wait 40
+key 0 down
+wait 20
+key 0 up
+wait 10
+release SAVE
+wait 300
+tap SEQ
+wait 800
+press SEQ
+wait 20
+turn SELECT -1
+wait 250
+key 6 down
+wait 900
+key 6 up
+wait 10
+release SEQ
+wait 2000
+press SEQ
+wait 10
+key 9 down
+wait 20
+key 9 up
+wait 40
+release SEQ
+wait 300
+tap EDIT
+wait 40
+key 7 down
+wait 60
+turn K1 2
+key 7 up
+tap HOME
+wait 40
+reboot
+wait 200
+press SEQ
+wait 20
+turn SELECT 1
+wait 10
+key 6 down
+wait 900
+release SEQ
+wait 20
+key 6 up
+press SEQ
+wait 20
+turn SELECT -1
+release SEQ
+wait 300
+tap GLO
+wait 40
+turn SELECT -1
+wait 2200
+tap HOME
+wait 20
+press SEQ
+wait 20
+turn SELECT -1
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 10
+key 9 down
+wait 20
+key 9 up
+wait 40
+release SEQ
+wait 300
+press SEQ
+wait 10
+key 4 down
+wait 20
+key 4 up
+wait 40
+key 11 down
+wait 60
+release SEQ
+wait 20
+key 11 up
+press SAVE
+release SAVE
+wait 300
+tap SEQ
+wait 20
+press SAVE
+wait 250
+key 2 down
+wait 60
+key 2 up
+wait 10
+release SAVE
+wait 2000
+press SEQ
+wait 250
+key 2 down
+wait 20
+key 2 up
+wait 10
+release SEQ
+wait 2000
+tap HOME
+wait 100
+expect peak_db_max 0
+expect cuts 0
+expect drops >1

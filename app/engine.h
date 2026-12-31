@@ -155,6 +155,11 @@ void eng_bank_put(int b, const song_t *s, const tones_t *p);     /* and back, st
 int eng_drop_kind(void);
 #endif
 void eng_bank_now(int b);                /* stopped: this one, at once */
+/* an idea: a style with all that its tracks play and how they sound, its key and its time. Not the levels, the mutes or the effects */
+typedef struct { song_t song; tones_t tones; uint8_t verb[NDRUMS], bank, bpm, swing, scale; int8_t key; } idea_t;
+int eng_idea_get(idea_t *d, int b);      /* the one sounding, if it is of bank b: 1 (main loop) */
+void eng_idea(const idea_t *d);          /* this one, from the next bar or with the drop; stopped, at once. It is read when it comes in: it stays as it is until then. 0: none */
+const idea_t *eng_idea_waiting(void);
 void eng_scene(int s);                   /* at the next bar */
 int eng_scene_waiting(void);             /* the scene to come, or -1 */
 /* back to how it came (main loop); every one can be taken back, the last one. | which << 8: the track, the scene, the slot */

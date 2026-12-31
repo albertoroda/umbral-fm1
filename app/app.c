@@ -187,6 +187,120 @@ static void dusk_load(void)                      /* (set is free by then) */
     eng_bank_put(BK_DUSK, &one, &d->panel);
     eng_verb_put(BK_DUSK, d->verb);
 }
+/* ---- the ideas: eight of each style. In the flash two by two, a pair a sector, written once it is stopped: the pair that changes goes to
+ * the sector that has gone longest without use, and the one it was in stays as it is until its turn comes. Until then, in the RAM */
+#define NIDEAS 8
+#define NPAIRS (NBANKS * NIDEAS / 2)
+#define NSECT ((PLAT_XDATA1_HI - PLAT_XDATA1_LO) / 0x1000u)
+#define IDEA_MAGIC 0x31454449u                   /* "IDE1": another when idea_t is another */
+typedef struct { uint32_t magic, sum, turn, pair; idea_t d[2]; } ideas_t;            /* (one whose bank is none: empty) */
+_Static_assert(sizeof(ideas_t) <= 0xF00u && NPAIRS < NSECT, "clear of the bytes the update's loader looks at, and a sector to spare");
+_Static_assert(sizeof(ideas_t) <= sizeof(settings_t), "it is put together there");
+#define NWAIT 8                                  /* those that can wait to be written: as many as can be stored without a stop */
+#ifndef PLAT_HOST
+__attribute__((section(".pool")))
+#endif
+static idea_t idea_wait[NWAIT], idea_next;       /* (the last: a copy of the one coming in) */
+static uint8_t wait_of[NWAIT], sect_of[NPAIRS];  /* whose each is + 1, 0 free; and where each pair is + 1, 0 nowhere */
+static uint32_t idea_turn;
+static const ideas_t *sector(uint32_t i) { return (const ideas_t *)plat_data(PLAT_XDATA1_LO + 0x1000u * i); }
+static uint32_t ideas_sum(const ideas_t *r)
+{
+    uint32_t i, h = 2166136261u;
+    for (i = offsetof(ideas_t, turn); i < sizeof *r; i++)
+        h = (h ^ ((const uint8_t *)r)[i]) * 16777619u;
+    return h;
+}
+static int ideas_good(const ideas_t *r) { return r && r->magic == IDEA_MAGIC && r->pair < NPAIRS && r->sum == ideas_sum(r); }
+static void ideas_load(void)
+{
+    uint32_t i;
+    memset(wait_of, 0, sizeof wait_of);
+    memset(sect_of, 0, sizeof sect_of);
+    for (idea_turn = i = 0; i < NSECT; i++) {
+        const ideas_t *r = sector(i);
+        if (!ideas_good(r))
+            continue;
+        if (!sect_of[r->pair] || (int32_t)(r->turn - sector(sect_of[r->pair] - 1u)->turn) > 0)
+            sect_of[r->pair] = (uint8_t)(i + 1u);
+        if (r->turn > idea_turn)
+            idea_turn = r->turn;
+    }
+}
+static int waiting_at(int n)                     /* where idea n waits; or -1 */
+{
+    int i;
+    for (i = 0; i < NWAIT; i++)
+        if (wait_of[i] == n + 1)
+            return i;
+    return -1;
+}
+static const idea_t *idea_at(int n)              /* bank * NIDEAS + which; 0: empty */
+{
+    const int w = waiting_at(n);
+    const idea_t *d = w >= 0 ? &idea_wait[w] : sect_of[n / 2] ? &sector(sect_of[n / 2] - 1u)->d[n & 1] : 0;
+    return d && d->bank == n / NIDEAS ? d : 0;
+}
+static int ideas_waiting(void)
+{
+    int i, n = 0;
+    for (i = 0; i < NWAIT; i++)
+        n += wait_of[i] != 0;
+    return n;
+}
+static int ideas_save(void)                      /* a pair of those that wait; it stops the sound for a moment. 0 done */
+{
+    ideas_t *r = (ideas_t *)&set;                /* (free but while the settings are loaded or saved) */
+    uint32_t i, k, p, at = 0, least = ~0u;
+    for (i = 0; i < NWAIT && !wait_of[i]; i++) {}
+    if (i == NWAIT)
+        return 0;
+    p = (wait_of[i] - 1u) / 2u;
+    for (i = 0; i < NSECT; i++) {
+        const ideas_t *was = sector(i);
+        const uint32_t turn = was && was->magic == IDEA_MAGIC ? was->turn : 0;
+        for (k = 0; k < NPAIRS && sect_of[k] != i + 1u; k++) {}
+        if (k == NPAIRS && turn < least) {
+            least = turn;
+            at = i;
+        }
+    }
+    memset(r, 0, sizeof *r);
+    r->magic = IDEA_MAGIC;
+    r->turn = ++idea_turn;
+    r->pair = p;
+    for (k = 0; k < 2u; k++) {
+        const idea_t *d = idea_at((int)(2u * p + k));
+        if (d)
+            r->d[k] = *d;
+        else
+            r->d[k].bank = NBANKS;
+    }
+    r->sum = ideas_sum(r);
+    for (i = 0; i < NWAIT; i++)                  /* (one that cannot be written is not tried for ever) */
+        if (wait_of[i] && (wait_of[i] - 1u) / 2u == p)
+            wait_of[i] = 0;
+    i = PLAT_XDATA1_LO + 0x1000u * at;
+    if (plat_data_erase(i) || plat_data_write(i, r, sizeof *r) || !ideas_good(sector(at)))
+        return -1;
+    sect_of[p] = (uint8_t)(at + 1u);
+    return 0;
+}
+static void panel_fix(tones_t *p);
+static void idea_go(int n)                       /* in at the next bar */
+{
+    idea_t *d = &idea_next;
+    eng_idea(0);
+    *d = *idea_at(n);
+    eng_song_fix(&d->song);
+    panel_fix(&d->tones);
+    d->bpm = (uint8_t)(d->bpm < 80 ? 80 : d->bpm > 180 ? 180 : d->bpm);
+    d->swing %= 100u;
+    d->scale %= NSCALES;
+    d->key = (int8_t)(d->key < -11 ? -11 : d->key > 11 ? 11 : d->key);
+    eng_idea(d);
+}
+
 static void settings_load(void)
 {
     uint32_t l, k;
@@ -328,6 +442,7 @@ static int settings_save(void)
 void app_init(void)
 {
     settings_load();
+    ideas_load();
     eng_init();
     plat_cpu2_set(1);
 }
@@ -366,10 +481,13 @@ static struct {
     uint8_t peek;                        /* the drop is coming, and a page has been opened over its count */
     uint8_t sub;                         /* the mix shows its second layer */
     uint8_t bar;                         /* the tune's bar being edited, 0..7 */
+    uint32_t save_t, idea_t, rest_t;     /* when SAVE, and an idea's key, went down (0: up); when it last played */
+    uint8_t save_used, idea_k;           /* it was for the ideas; that key + 1, 0 none */
+    uint8_t idea_b, idea_n;              /* the style whose ideas are shown; the last one asked for */
     uint32_t glo_t;                      /* when GLO went down (0: up) */
     uint8_t glo_used;                    /* it has reset something */
     uint32_t step_t, seq_t;              /* when its key, and SEQ, went down (0: up) */
-    uint8_t seq_used;                    /* 1: the way back has been shown, 2: taken */
+    uint8_t seq_used;                    /* held: 1 the ideas have been shown, 2 something done */
     int8_t oct, lead[NKEYS];             /* the note each key is holding, 0 none */
     char msg[2][20];
     uint32_t msg_until;
@@ -380,6 +498,7 @@ static struct {
     uint32_t btn_now, sig[5];
 } ui;
 
+static uint32_t went_down(void) { const uint32_t t = plat_ms(); return t ? t : 1u; }        /* (0: up. Never ahead of the clock: it would have been held for ever) */
 static void cat(char *d, const char *s) { while (*d) d++; while ((*d++ = *s++)) { } }
 static void num(int32_t v, char *b)
 {
@@ -566,7 +685,7 @@ static void step_key(int i, int down, uint32_t vel)
         ui.was_on = (c->f & CF_ON) && ui.sel == i && ui.mine;
         ui.mine = 1;
         ui.turned = 0;
-        ui.step_t = plat_ms() | 1u;
+        ui.step_t = went_down();
         ui.sel = (uint8_t)i;
         if (!(c->f & CF_ON)) {                   /* a new one: the note of the step before it, so it always belongs */
             changing();
@@ -669,6 +788,97 @@ static void sel_button(uint32_t btn)             /* let go */
     if (!ui.sel_used && plat_ms() - ui.sel_t < 500u)
         open_layer(layer_page() ? (ui.layer + 1) % NLAYERS : ui.layer);
     ui.sel_t = 0;
+}
+
+static int save_held(void) { return ui.save_t && (ui.save_used || plat_ms() - ui.save_t > 180u); }
+#define SEQ_HOLD 700u                            /* (a slow click is still a click) */
+static int seq_held(void) { return ui.seq_t && (ui.seq_used || plat_ms() - ui.seq_t > SEQ_HOLD); }
+static int ideas_held(void) { return save_held() || seq_held(); }
+static void idea_say(int i, const char *what)
+{
+    char t[12];
+    t[0] = 0;
+    cat(t, "IDEA ");
+    num(i + 1, t + 5);
+    app_say(t, what);
+}
+static void idea_keep(int i, const char *what)
+{
+    const int n = ui.idea_b * NIDEAS + i;
+    int w = waiting_at(n);
+    ui.idea_k = 0;
+    if (w < 0)
+        for (w = 0; w < NWAIT && wait_of[w]; w++) {}
+    if (w == NWAIT) {
+        app_say("STOP FIRST", "TO STORE MORE");
+        return;
+    }
+    wait_of[w] = eng_idea_get(&idea_wait[w], ui.idea_b) ? (uint8_t)(n + 1) : 0;
+    if (wait_of[w])
+        idea_say(i, what);
+}
+static void rec_stop(void);
+static void idea_key(int i, int down)            /* SAVE held: an empty one keeps what sounds; a full one, only if it is held .. */
+{
+    if (!down) {
+        ui.idea_k = 0;
+        app_say("HOLD", "TO REPLACE");
+        return;
+    }
+    ui.save_used = 1;
+    ui.idea_k = 0;
+    if (i >= NIDEAS)
+        return;
+    if (ui.idea_b != eng.bank)
+        app_say(BANK[ui.idea_b], "IS NOT ON");
+    else if (idea_at(ui.idea_b * NIDEAS + i)) {
+        ui.idea_k = (uint8_t)(i + 1);
+        ui.idea_t = plat_ms();
+    } else
+        idea_keep(i, "STORED");
+}
+static void idea_play(int i)                     /* SEQ held: that one comes in */
+{
+    const int n = ui.idea_b * NIDEAS + i;
+    ui.seq_used = 2;
+    if (i >= NIDEAS)
+        return;
+    if (!idea_at(n)) {
+        idea_say(i, "EMPTY");
+        return;
+    }
+    if (ui.rec)
+        rec_stop();
+    ui.idea_n = (uint8_t)n;
+    idea_go(n);
+    ui.kept = 0;
+    ui.dirty = 1;
+    idea_say(i, ctl.play ? "COMING IN" : BANK[ui.idea_b]);
+}
+#define IDEA_HOLD 800u
+static void ideas_tick(uint32_t now)             /* .. and then it is what sounds that is kept there. And the flash, once it is quiet */
+{
+    if (ui.idea_k && ui.idea_b == eng.bank && now - ui.idea_t >= IDEA_HOLD)
+        idea_keep(ui.idea_k - 1, "REPLACED");
+    if (ctl.play || ui.keys || ui.save_t)
+        ui.rest_t = now;
+    else if (ideas_waiting() && now - ui.rest_t > 700u && ideas_save())
+        app_say("IDEAS", "NOT SAVED");
+}
+static void save_button(uint32_t btn)            /* let go: it saves; unless it was held, for the ideas */
+{
+    if (!ui.save_t || (btn >> B_SAVE & 1u))
+        return;
+    if (!ui.save_used && plat_ms() - ui.save_t < 500u) {
+        if (ctl.play)
+            app_say("STOP FIRST", "TO SAVE");    /* the flash holds the sound while it writes */
+        else if (settings_save() == 0) {
+            ui.dirty = 0;
+            app_say("SAVED", "");
+        } else
+            app_say("SAVE", "FAILED");
+    }
+    ui.save_t = 0;
 }
 
 static void glo_button(uint32_t btn)             /* let go: its page; unless it was held, for the resets */
@@ -848,6 +1058,14 @@ static void rec_chord(int i)
 
 static void white(int i, uint32_t k, int down, uint32_t vel)
 {
+    if (down ? ui.save_t != 0 : ui.idea_k == i + 1) {
+        idea_key(i, down);
+        return;
+    }
+    if (ui.seq_t && down) {
+        idea_play(i);
+        return;
+    }
     if (ui.glo_t && down) {
         reset_key(1, i);
         return;
@@ -937,6 +1155,11 @@ static void black(int i, int down)
 static void the_one_before(void)                 /* SEQ held, OCT-: as many times as there are */
 {
     ui.seq_used = 2;
+    if (eng_idea_waiting()) {
+        eng_idea(0);
+        app_say("UNDO", "IDEA");
+        return;
+    }
     if (ui.page == PG_FX || ui.page == PG_FXEDIT) {
         eng_fx_back();
         app_say("UNDO", "FX SET");
@@ -976,7 +1199,7 @@ static void button(uint32_t k)
         ui.sel_used = 1;
         break;
     case B_GLO:                                  /* its page, when it comes up */
-        ui.glo_t = plat_ms() | 1u;
+        ui.glo_t = went_down();
         ui.glo_used = 0;
         break;
     case B_PLAY:
@@ -1003,8 +1226,9 @@ static void button(uint32_t k)
             app_say("DROP", DROP[ctl.drop]);
         break;
     case B_SEQ:                                  /* answered when it comes up */
-        ui.seq_t = plat_ms() | 1u;
+        ui.seq_t = went_down();
         ui.seq_used = 0;
+        ui.idea_b = eng.bank;
         break;
     case B_EDIT:
         if (ui.page == PG_FX || ui.page == PG_FXEDIT)
@@ -1013,7 +1237,7 @@ static void button(uint32_t k)
             edit_button();
         break;
     case B_SEL:
-        ui.sel_t = plat_ms() | 1u;
+        ui.sel_t = went_down();
         ui.sel_used = 0;
         break;
     case B_ENV: ui.page = ui.page == PG_ENV ? PG_LAYER : PG_ENV; break;
@@ -1028,13 +1252,9 @@ static void button(uint32_t k)
         break;
     case B_ARP: ctl.autolead ^= 1u; app_say("LEAD", ctl.autolead ? "AUTO" : "MANUAL"); break;
     case B_SAVE:
-        if (ctl.play)
-            app_say("STOP FIRST", "TO SAVE");         /* the flash holds the sound while it writes */
-        else if (settings_save() == 0) {
-            ui.dirty = 0;
-            app_say("SAVED", "");
-        } else
-            app_say("SAVE", "FAILED");
+        ui.save_t = went_down();
+        ui.save_used = ui.idea_k = 0;
+        ui.idea_b = eng.bank;
         break;
     case B_OCTDN:
         if (!ui.glo_t && !ui.seq_t && !rec_held() && ui.page == PG_EDIT && tuning()) {
@@ -1101,17 +1321,16 @@ static void something_new(void)
     ui.dirty = 1;
     app_say(SAY[w][0], SAY[w][1]);
 }
-static void seq_button(uint32_t btn)             /* let go, however long it took: something new; OCT- meanwhile: the one before */
+static void seq_button(uint32_t btn)             /* let go: something new; unless it was held, for the ideas or OCT-, the one before */
 {
     if (!ui.seq_t)
         return;
+    if (seq_held() && !ui.seq_used)
+        ui.seq_used = 1;
     if (!(btn >> B_SEQ & 1u)) {
         ui.seq_t = 0;
-        if (ui.seq_used < 2u)
+        if (!ui.seq_used)
             something_new();
-    } else if (!ui.seq_used && plat_ms() - ui.seq_t >= 600u) {
-        ui.seq_used = 1;
-        app_say("OCT-", "UNDO");
     }
 }
 
@@ -1121,6 +1340,12 @@ static void encoder(int r, int32_t e)
 {
     int l = ui.layer, k = r - EN_K1;
     char t[8];
+    if ((ui.save_t || ui.seq_t) && r == KN_SOUND) {      /* SAVE or SEQ held: the ideas of another style */
+        *(ui.save_t ? &ui.save_used : &ui.seq_used) = 2;
+        ui.idea_k = 0;
+        ui.idea_b = (uint8_t)((ui.idea_b + (e > 0 ? 1 : NBANKS - 1)) % NBANKS);
+        return;
+    }
     ui.dirty = 1;
     if (r == KN_TENSION)
         say_num("TENSION", pc(turn(&ctl.tension, e)));
@@ -1220,13 +1445,19 @@ static void lights(void)
     b |= (uint32_t)fxp << B_FX | (uint32_t)(layer_page() || ui.sel_t) << B_SEL | (uint32_t)(ui.page == PG_ENV) << B_ENV | (uint32_t)(ui.page == PG_LFO) << B_LFO;
     db |= 1u << B_FX | 1u << B_SEL | 1u << B_ENV | 1u << B_LFO;
     b |= (uint32_t)(ui.page == PG_MIX && !(ui.sub && (now / 400u) & 1u)) << B_HOME | (ui.page == PG_GLOBAL) << B_GLO | (uint32_t)ctl.autolead << B_ARP;
-    b |= (uint32_t)(eng_new_waiting() && blink) << B_SEQ | (uint32_t)(ui.dirty && !ctl.play) << B_SAVE;
+    b |= (uint32_t)(eng_new_waiting() && blink) << B_SEQ | (uint32_t)(ui.save_t || (ideas_waiting() ? (now / 400u) & 1u : ui.dirty && !ctl.play)) << B_SAVE;
     b |= (uint32_t)(eng.brk == 1 || (ctl.play && rec_held()) || (eng.brk > 1 && (eng.to_drop > 16u ? eng.step % 4u < 2u : eng.step % 2u == 0))) << B_REC | (uint32_t)(ui.page == PG_EDIT || ui.page == PG_FXEDIT) << B_EDIT;
     if (ui.rec)                                  /* recording: two short ones a second, as nothing else winks */
         b = (b & ~(1u << B_REC)) | (uint32_t)(now % 1000u < 90u || (now % 1000u >= 200u && now % 1000u < 290u)) << B_REC;
     if (ctl.play)                                /* PLAY beats time */
         *(eng.step % 4u < 2u ? &b : &db) |= LED_PLAY_GREEN;
     db |= 1u << B_HOME | 1u << B_GLO | 1u << B_ARP | 1u << B_SEQ | 1u << B_EDIT | 1u << B_REC | 1u << B_PLAY | 1u << B_SAVE | 1u << B_OCTDN | 1u << B_OCTUP;
+    if (ideas_held()) {                           /* the ideas there are; the one coming in winks */
+        for (i = 0, k = dk = 0; i < NIDEAS; i++)
+            *(idea_at((int)(ui.idea_b * NIDEAS + i)) && (!eng_idea_waiting() || ui.idea_n != ui.idea_b * NIDEAS + i || blink) ? &k : &dk) |= 1u << WK[i];
+        plat_lights(b, k, db & ~b, dk & ~k, 2);
+        return;
+    }
     if (ui.glo_t) {                              /* what can be reset; and whether it can be taken back */
         for (i = 0, k = dk = 0; i < 16u; i++)
             *(i < 2u * NLAYERS || i == 15u ? &k : &dk) |= 1u << WK[i];
@@ -1325,6 +1556,8 @@ static void input(void)
     seq_button(btn);
     sel_button(btn);
     glo_button(btn);
+    save_button(btn);
+    ideas_tick(now);
     if (!(btn >> B_REC & 1u))
         ui.rec_dn = 0;
     ctl.brk = (uint8_t)(btn >> B_REC & 1u && ctl.play && !ui.rec_dn);
@@ -1381,6 +1614,8 @@ static const char *title(void)
 {
     if (glo_held())
         return "RESET";
+    if (ideas_held())
+        return "IDEAS";
     if (ui.page == PG_EDIT)
         return ui.part == PT_DRUM ? "DRUM STEPS" : ui.part == PT_BASS ? "BASS NOTES" : ui.part == PT_SEQ ? "SEQUENCE NOTES" : ui.part == PT_LEAD ? "LEAD NOTES" : "CHORDS";
     if (ui.page == PG_FX || ui.page == PG_FXEDIT)
@@ -1425,6 +1660,11 @@ static int32_t battery(void)                     /* in the corner; where what is
         cv_rect(x + 2 + 5 * i, 10, 4, 7, c);
     return 208;
 }
+static uint16_t idea_rgb(void)
+{
+    static const uint16_t C[NBANKS] = {RGB(255, 184, 60), RGB(90, 200, 255), RGB(255, 92, 60), RGB(170, 130, 255)};
+    return C[ui.idea_b % NBANKS];
+}
 static void s_head(void)                         /* 0..27: the name or a message; key and tempo */
 {
     char t[24], n[12];
@@ -1456,15 +1696,17 @@ static void s_head(void)                         /* 0..27: the name or a message
             sub = sound_name(ui.layer);
         if (drumming())
             sub = DNAME[ui.inst];
-        if (ui.page == PG_GLOBAL || (ui.page == PG_EDIT && tuning() && !glo_held())) {
+        if (ideas_held())
+            sub = BANK[ui.idea_b];
+        if (ui.page == PG_GLOBAL || (ui.page == PG_EDIT && tuning() && !glo_held() && !ideas_held())) {
             copy20(t, ui.page == PG_GLOBAL ? "CPU " : "BAR ");
             num(ui.page == PG_GLOBAL ? (int32_t)plat_cpu_pct() : ui.bar + 1, n);
             cat(t, n);
             sub = t;
         }
         if (sub)
-            x = 8 + cv_text(x, 6, &FONT_XS, sub, ui.page == PG_EDIT ? C_WHITE : C_GRAY);
-        if (ui.page == PG_MIX && !glo_held()) {  /* which layer of the mix; the other one's number is red if something is out in it */
+            x = 8 + cv_text(x, 6, &FONT_XS, sub, ideas_held() ? idea_rgb() : ui.page == PG_EDIT ? C_WHITE : C_GRAY);
+        if (ui.page == PG_MIX && !glo_held() && !ideas_held()) {  /* which layer of the mix; the other one's number is red if something is out in it */
             for (i = 0; i < 2; i++, x += 18) {
                 int me = ui.sub == i;
                 box(x, 6, 16, 16, me ? C_WHITE : hidden_mute(i) ? C_HOT : C_LINE);
@@ -1472,7 +1714,7 @@ static void s_head(void)                         /* 0..27: the name or a message
             }
         }
         i = eng_scene_waiting();
-        if (ui.page == PG_MIX && !glo_held() && i >= 0) {        /* the scene the next bar brings; or key and tempo */
+        if (ui.page == PG_MIX && !glo_held() && !ideas_held() && i >= 0) {        /* the scene the next bar brings; or key and tempo */
             copy20(t, "> ");
             cat(t, SCNAME[i]);
         } else if (ui.page == PG_GLOBAL) {       /* (both are below; what turns the styles is not) */
@@ -1744,6 +1986,35 @@ static void s_reset(void)                        /* GLO held: what each key puts
     cv_blit(0, 28);
 }
 
+static void s_ideas(void)                        /* SAVE or SEQ held: a style's eight, by their key and their time */
+{
+    const int own = ui.idea_b == eng.bank, save = save_held();
+    int32_t i, x, y;
+    char t[12], n[12];
+    cv_begin(240, 120, C_BLACK);
+    centre(0, 240, 0, &FONT_XS, !save ? "WHITE KEYS 1-8: PLAY" : own ? "WHITE KEYS 1-8: STORE" : "NOT THE STYLE THAT IS ON", C_GRAY);
+    for (i = 0; i < NIDEAS; i++) {
+        const idea_t *d = idea_at((int)(ui.idea_b * NIDEAS + i));
+        x = COL(i & 3);
+        y = i < 4 ? 17 : 61;
+        box(x, y, COLW, 40, !d ? C_LINE : eng_idea_waiting() && ui.idea_n == ui.idea_b * NIDEAS + i ? C_WHITE : idea_rgb());
+        num(i + 1, t);
+        centre(x, COLW, y + 3, &FONT_B, t, d ? C_BLACK : C_GRAY);
+        if (d) {
+            t[0] = 0;
+            cat(t, NOTE[(d->key + 33) % 12]);
+            cat(t, "m ");
+            num(d->bpm, n);
+            cat(t, n);
+        }
+        centre(x, COLW, y + 19, &FONT_XS, d ? t : "EMPTY", d ? C_BLACK : C_DIM);
+        if (own && ui.idea_k == i + 1)           /* held: how far it is from being another */
+            cv_rect(x + 4, y + 35, clamp((int32_t)((plat_ms() - ui.idea_t) * 46u / IDEA_HOLD), 0, 46), 3, C_BLACK);
+    }
+    centre(0, 240, 104, &FONT_XS, !save ? "OCT-: UNDO   SELECT: STYLE" : own ? "HOLD: REPLACE   SELECT: STYLE" : "SELECT: STYLE", C_GRAY);
+    cv_blit(0, 28);
+}
+
 static void s_break(void)                        /* the break: how long, its four knobs, who comes in with the drop, and what else */
 {
     static const char *const BF[NBFX] = {"FILTER", "NOISE", "REVERB", "ECHO"};
@@ -1803,6 +2074,10 @@ static void s_main(void)                         /* 28..147: the mix, a layer's 
     char t[24];
     if (glo_held()) {
         s_reset();
+        return;
+    }
+    if (ideas_held()) {
+        s_ideas();
         return;
     }
     if (sel_held()) {
@@ -1925,7 +2200,7 @@ static uint32_t sig(int s)
     uint32_t h = 2166136261u, i, k;
     if (s == 0) {
         h = mix(mix(mix(h, ui.page | (uint32_t)ui.part << 4), ui.layer), ctl.sound[ui.layer]);
-        h = mix(h, ui.inst | (uint32_t)glo_held() << 8 | (uint32_t)ui.sub << 9 | (uint32_t)hidden_mute(0) << 10 | (uint32_t)hidden_mute(1) << 11 | (uint32_t)(ctl.scene + 1) << 16 | (uint32_t)(eng_scene_waiting() + 1) << 24);
+        h = mix(h, ui.inst | (uint32_t)(glo_held() || ideas_held()) << 8 | (uint32_t)ui.idea_b << 12 | (uint32_t)ui.sub << 9 | (uint32_t)hidden_mute(0) << 10 | (uint32_t)hidden_mute(1) << 11 | (uint32_t)(ctl.scene + 1) << 16 | (uint32_t)(eng_scene_waiting() + 1) << 24);
         h = mix(h, eng.bank | (uint32_t)ui.bar << 4 | (uint32_t)plat_battery() << 8);
         if (ui.rec) {
             h = mix(h, ui.rec | (uint32_t)ui.rec_n << 2 | (uint32_t)eng.prog_at << 8 | (uint32_t)eng_new_waiting() << 16);
@@ -1941,6 +2216,14 @@ static uint32_t sig(int s)
     } else if (s == 1) {
         if (glo_held())
             return mix(mix(h, 778u), (uint32_t)eng_unreset_can());
+        if (ideas_held()) {
+            h = mix(h, 776u + ui.idea_b + ((uint32_t)save_held() << 11) + ((uint32_t)eng.bank << 12) + ((uint32_t)(eng_idea_waiting() ? ui.idea_n + 1 : 0) << 16));
+            for (i = 0; i < NIDEAS; i++) {
+                const idea_t *d = idea_at((int)(ui.idea_b * NIDEAS + i));
+                h = mix(h, d ? 1u | (uint32_t)d->bpm << 8 | ((uint32_t)d->key & 255u) << 16 : 0u);
+            }
+            return mix(h, ui.idea_k ? 1u + (plat_ms() - ui.idea_t) / 40u : 0u);
+        }
         if (sel_held())
             return mix(mix(mix(h, 777u), ui.layer), four_mutes());
         if (counting()) {
@@ -2169,6 +2452,12 @@ int app_expect(const char *w, int *got)
     }
     else if (!strcmp(w, "cells")) { int i; for (*got = i = 0; i < 128; i++) *got += (song.tune[i / 16][i % 16].f & CF_ON) != 0; }
     else if (!strcmp(w, "rec_at")) *got = eng.prog_at;
+    else if (!strcmp(w, "ideas_new")) *got = ideas_waiting();
+    else if (!strcmp(w, "ideas_shown")) *got = ideas_held();
+    else if (!strcmp(w, "button_held")) *got = glo_held() || sel_held() || save_held();
+    else if (!strcmp(w, "ideas_of")) *got = ui.idea_b;
+    else if (!strncmp(w, "ideas", 5)) { int i; for (*got = i = 0; i < NIDEAS; i++) *got |= (idea_at(atoi(w + 5) % NBANKS * NIDEAS + i) != 0) << i; }
+    else if (!strcmp(w, "idea_in")) *got = eng_idea_waiting() != 0;
     else if (!strcmp(w, "waiting")) *got = eng_new_waiting();
     else if (!strcmp(w, "songsum")) { uint32_t h = 1, i; for (i = 0; i < sizeof song; i++) h = mix(h, ((const uint8_t *)&song)[i]); *got = (int)(h & 0xFFFFu); }
     else if (!strcmp(w, "cuts")) *got = (int)cv_cuts;

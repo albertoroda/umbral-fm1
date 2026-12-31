@@ -1,0 +1,332 @@
+# a tap of a button is a tap at whatever millisecond it falls: SEQ brings something new each time and shows no ideas; and held longer, it shows them
+wait 60
+tap PLAY
+wait 2000
+wait 200
+press SEQ
+wait 30
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 201
+press SEQ
+wait 90
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 202
+press SEQ
+wait 300
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 203
+press SEQ
+wait 550
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 204
+press SEQ
+wait 650
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 205
+press SEQ
+wait 30
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 206
+press SEQ
+wait 90
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 207
+press SEQ
+wait 300
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 208
+press SEQ
+wait 550
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 209
+press SEQ
+wait 650
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 210
+press SEQ
+wait 30
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 211
+press SEQ
+wait 90
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 212
+press SEQ
+wait 300
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 213
+press SEQ
+wait 550
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 214
+press SEQ
+wait 650
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 215
+press SEQ
+wait 30
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 216
+press SEQ
+wait 90
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 217
+press SEQ
+wait 300
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 218
+press SEQ
+wait 550
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 219
+press SEQ
+wait 650
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 220
+press SEQ
+wait 30
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 221
+press SEQ
+wait 90
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 222
+press SEQ
+wait 300
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 223
+press SEQ
+wait 550
+expect ideas_shown 0
+release SEQ
+wait 30
+expect waiting 1
+wait 2100
+expect waiting 0
+wait 100
+press SEQ
+wait 800
+expect ideas_shown 1
+release SEQ
+wait 30
+expect waiting 0
+wait 101
+press SEQ
+wait 800
+expect ideas_shown 1
+release SEQ
+wait 30
+expect waiting 0
+wait 102
+press SEQ
+wait 800
+expect ideas_shown 1
+release SEQ
+wait 30
+expect waiting 0
+wait 103
+press SEQ
+wait 800
+expect ideas_shown 1
+release SEQ
+wait 30
+expect waiting 0
+wait 100
+press SAVE
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SAVE
+wait 100
+wait 101
+press SAVE
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SAVE
+wait 100
+wait 102
+press SAVE
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SAVE
+wait 100
+wait 103
+press SAVE
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SAVE
+wait 100
+wait 100
+press GLO
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release GLO
+wait 100
+wait 101
+press GLO
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release GLO
+wait 100
+wait 102
+press GLO
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release GLO
+wait 100
+wait 103
+press GLO
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release GLO
+wait 100
+wait 100
+press SEL
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SEL
+wait 100
+wait 101
+press SEL
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SEL
+wait 100
+wait 102
+press SEL
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SEL
+wait 100
+wait 103
+press SEL
+wait 100
+expect ideas_shown 0
+expect button_held 0
+release SEL
+wait 100

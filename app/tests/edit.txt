@@ -230,7 +230,7 @@ wait 60
 key 4 up
 wait 40
 shot e_stopped.png
-# SEQ is something new however slow the click; only OCT- goes back
+# SEQ is something new, a slow click too; held, it shows the ideas, and let go nothing changes
 tap HOME
 wait 40
 tap PLAY
@@ -250,7 +250,7 @@ shot e_seqheld.png
 release SEQ
 wait 40
 shot e_seqnew.png
-expect waiting 1
+expect waiting 0
 wait 2100
 press SEQ
 wait 100

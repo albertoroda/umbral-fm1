@@ -45,6 +45,7 @@ Four sonic worlds, each with its own sounds, its own patterns and its own charac
   each on their own.
 - Its notes in your DAW: every track sends MIDI over USB on its own channel, and UMBRAL follows the DAW's clock.
 - New patterns every time you press SEQ.
+- Eight idea slots in each style: store what is playing without a stop, and bring any of them back on the next bar.
 - Eleven performance effects.
 - A step sequencer and a drum machine, for when you want to go deeper.
 
@@ -69,7 +70,19 @@ installs over UMBRAL in the same way.
 
 If the FM-1 does not start, hold OCT- while you switch it on: it waits for an update over USB.
 
-UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.44 is `FM-1_54034400`).
+UMBRAL answers over USB as `FM-1_54` and its version in six digits (3.48 is `FM-1_54034800`).
+
+## Ideas
+
+Eight slots in each style, on the first eight white keys:
+
+- **Hold SAVE and tap an empty key**: what is playing is stored there. Hold a full one for almost a second to replace it.
+- **Hold SEQ and tap a full key**: that idea comes in on the next bar, or at once if the music is stopped. OCT- undoes it.
+- **Turn SELECT meanwhile** to see another style's.
+
+An idea is the style, what its tracks play and how they sound, the key, the scale, the tempo and the swing. Levels, mutes,
+scene and effects stay as they are. Ideas are written to the flash shortly after you stop: do not switch off while SAVE
+blinks. Tapping SAVE, with the music stopped, still saves everything else.
 
 ## Audio over USB
 

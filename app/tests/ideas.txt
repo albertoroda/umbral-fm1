@@ -1,0 +1,965 @@
+# the ideas: eight of each style, on the first eight white keys. SAVE held: an empty one keeps what sounds, a full one if it is held;
+# SEQ held: that one comes in on the bar. SELECT meanwhile: those of the other styles
+wait 60
+expect ideas0 0
+expect ideas1 0
+expect ideas2 0
+expect ideas3 0
+expect bank 1
+expect songsum 2771
+# a tap of SAVE still saves, once it is let go
+expect store_writes 0
+press SAVE
+wait 60
+expect store_writes 0
+release SAVE
+wait 60
+expect store_writes >0
+expect ideas1 0
+# stored while it plays
+tap PLAY
+wait 1200
+press SAVE
+wait 200
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SAVE
+wait 40
+expect ideas1 1
+expect ideas_new 1
+expect bank 1
+expect play 1
+# SEQ held shows them, and let go changes nothing; an empty one neither
+press SEQ
+wait 1200
+release SEQ
+wait 60
+expect waiting 0
+press SEQ
+wait 200
+key 2 down
+wait 60
+key 2 up
+wait 20
+release SEQ
+wait 40
+expect waiting 0
+expect idea_in 0
+expect ideas1 1
+expect songsum 2771
+# a tap is another pattern: in the second, the key pressed at once
+tap SEQ
+wait 2500
+press SAVE
+wait 20
+key 2 down
+wait 40
+key 2 up
+wait 20
+release SAVE
+wait 40
+expect ideas1 3
+expect ideas_new 2
+expect songsum 24287
+# a tap on a full one with SAVE replaces nothing and brings nothing
+press SAVE
+wait 200
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SAVE
+wait 40
+expect idea_in 0
+expect songsum 24287
+press SEQ
+wait 20
+key 0 down
+wait 40
+key 0 up
+wait 20
+release SEQ
+wait 40
+wait 2300
+expect songsum 2771
+# another style, faster: its own eight
+tap GLO
+wait 100
+turn SELECT 1
+wait 2500
+expect bank 2
+turn K2 5
+wait 60
+tap HOME
+wait 60
+press SAVE
+wait 200
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SAVE
+wait 40
+expect ideas1 3
+expect ideas2 1
+expect bpm 131
+# from there, the first of NOVA: it waits for its bar
+press SEQ
+wait 200
+turn SELECT -1
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+expect ideas_of 1
+expect idea_in 1
+expect bank 2
+wait 2300
+expect idea_in 0
+expect bank 1
+expect bpm 125
+expect songsum 2771
+# the second, of the same style
+press SEQ
+wait 200
+key 2 down
+wait 60
+key 2 up
+wait 20
+release SEQ
+wait 40
+wait 2300
+expect bank 1
+expect songsum 24287
+# back to what there was: SEQ held and OCT-
+press SEQ
+wait 60
+tap OCT-
+wait 60
+release SEQ
+wait 2300
+expect songsum 2771
+# and before it comes in: that idea does not, nor its style
+press SEQ
+wait 200
+turn SELECT 1
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+expect idea_in 1
+expect bank_next 2
+press SEQ
+wait 60
+tap OCT-
+wait 40
+release SEQ
+expect idea_in 0
+expect bank_next 1
+wait 2300
+expect bank 1
+expect songsum 2771
+# nothing is stored among those of another style, nor replaced
+press SAVE
+wait 200
+turn SELECT 1
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 200
+turn SELECT 1
+wait 60
+key 0 down
+wait 1200
+key 0 up
+wait 20
+release SAVE
+wait 40
+expect ideas2 1
+expect ideas1 3
+expect bank 1
+expect ideas_new 3
+# another style asked for after an idea: that style, and no idea
+press SEQ
+wait 200
+turn SELECT 1
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+wait 2300
+expect bank 2
+expect bpm 131
+press SEQ
+wait 200
+turn SELECT -1
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+tap GLO
+wait 40
+turn SELECT 2
+wait 2500
+expect idea_in 0
+expect bank 3
+tap HOME
+# eight can wait; the ninth says so
+press SAVE
+wait 20
+key 0 down
+wait 40
+key 0 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 20
+key 2 down
+wait 40
+key 2 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 20
+key 4 down
+wait 40
+key 4 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 20
+key 6 down
+wait 40
+key 6 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 20
+key 7 down
+wait 40
+key 7 up
+wait 20
+release SAVE
+wait 40
+expect ideas3 31
+expect ideas_new 8
+press SAVE
+wait 200
+key 9 down
+wait 40
+key 9 up
+wait 20
+release SAVE
+wait 40
+expect ideas3 31
+expect ideas_new 8
+# stopped, they are written; and they are there after a restart
+tap PLAY
+wait 5000
+expect ideas_new 0
+expect ideas3 31
+expect ideas2 1
+expect ideas1 3
+reboot
+wait 300
+expect ideas0 0
+expect ideas1 3
+expect ideas2 1
+expect ideas3 31
+# stopped, one comes in at once, from the flash, with its own notes
+press SEQ
+wait 200
+key 2 down
+wait 60
+key 2 up
+wait 20
+release SEQ
+wait 40
+wait 60
+expect bank 1
+expect songsum 24287
+expect play 0
+# a key beyond the eighth does nothing
+press SAVE
+wait 200
+key 16 down
+wait 60
+key 16 up
+wait 20
+release SAVE
+wait 40
+press SEQ
+wait 200
+key 16 down
+wait 60
+key 16 up
+wait 20
+release SEQ
+wait 40
+expect ideas1 3
+expect songsum 24287
+# one of the pair replaced: the other goes with it
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 1500
+expect ideas_new 0
+reboot
+wait 300
+expect ideas1 3
+press SEQ
+wait 200
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+wait 60
+expect songsum 24287
+# that copy spoilt: the one before it is there; and that one too: they are empty, and the rest as they were
+data_write 0xEA004 00000000
+reboot
+wait 300
+expect ideas1 3
+press SEQ
+wait 200
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+wait 60
+expect songsum 2771
+data_write 0xE5004 00000000
+reboot
+wait 300
+expect ideas1 0
+expect ideas2 1
+expect ideas3 31
+# written many times over: every sector is used in turn, and nothing else is touched
+press SAVE
+wait 200
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+press SAVE
+wait 200
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+wait 900
+expect ideas_new 0
+reboot
+wait 300
+expect ideas1 1
+expect ideas2 1
+expect ideas3 31
+press SEQ
+wait 200
+turn SELECT 1
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 20
+release SEQ
+wait 40
+wait 60
+expect bank 2
+expect bpm 131
+# all thirty-two
+press SAVE
+wait 30
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 2 down
+wait 900
+key 2 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 4 down
+wait 900
+key 4 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 6 down
+wait 900
+key 6 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 7 down
+wait 900
+key 7 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 9 down
+wait 900
+key 9 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 11 down
+wait 900
+key 11 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 12 down
+wait 900
+key 12 up
+wait 20
+release SAVE
+wait 40
+wait 6000
+expect ideas_new 0
+tap GLO
+wait 40
+turn SELECT 1
+wait 100
+tap HOME
+wait 40
+press SAVE
+wait 30
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 2 down
+wait 900
+key 2 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 4 down
+wait 900
+key 4 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 6 down
+wait 900
+key 6 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 7 down
+wait 900
+key 7 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 9 down
+wait 900
+key 9 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 11 down
+wait 900
+key 11 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 12 down
+wait 900
+key 12 up
+wait 20
+release SAVE
+wait 40
+wait 6000
+expect ideas_new 0
+tap GLO
+wait 40
+turn SELECT 1
+wait 100
+tap HOME
+wait 40
+press SAVE
+wait 30
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 2 down
+wait 900
+key 2 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 4 down
+wait 900
+key 4 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 6 down
+wait 900
+key 6 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 7 down
+wait 900
+key 7 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 9 down
+wait 900
+key 9 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 11 down
+wait 900
+key 11 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 12 down
+wait 900
+key 12 up
+wait 20
+release SAVE
+wait 40
+wait 6000
+expect ideas_new 0
+tap GLO
+wait 40
+turn SELECT 1
+wait 100
+tap HOME
+wait 40
+press SAVE
+wait 30
+key 0 down
+wait 900
+key 0 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 2 down
+wait 900
+key 2 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 4 down
+wait 900
+key 4 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 6 down
+wait 900
+key 6 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 7 down
+wait 900
+key 7 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 9 down
+wait 900
+key 9 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 11 down
+wait 900
+key 11 up
+wait 20
+release SAVE
+wait 40
+press SAVE
+wait 30
+key 12 down
+wait 900
+key 12 up
+wait 20
+release SAVE
+wait 40
+wait 6000
+expect ideas_new 0
+tap GLO
+wait 40
+turn SELECT 1
+wait 100
+tap HOME
+wait 40
+expect ideas0 255
+expect ideas1 255
+expect ideas2 255
+expect ideas3 255
+reboot
+wait 300
+expect ideas0 255
+expect ideas1 255
+expect ideas2 255
+expect ideas3 255
